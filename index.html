@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ARIC Ward Logistics Robot</title>
-<meta name="description" content="แนวคิดหุ่นยนต์ขนส่งในหอผู้ป่วยของศูนย์ ARIC มหาวิทยาลัยแม่ฟ้าหลวง: ขนยา เวชภัณฑ์ ผ้า และสิ่งส่งตรวจ สร้างจากโอเพนซอร์ส">
-<meta property="og:title" content="ARIC Ward Logistics Robot">
-<meta property="og:description" content="A ward logistics robot that carries medicine, supplies, linen and specimens, built from open-source parts. A concept from ARIC, Mae Fah Luang University.">
+<title>ARIC Hospital Logistics Robot</title>
+<meta name="description" content="แนวคิดหุ่นยนต์ขนส่งในโรงพยาบาลของศูนย์ ARIC มหาวิทยาลัยแม่ฟ้าหลวง: ใช้ได้ทั้ง IPD และ OPD ขึ้นลิฟต์ได้ กล่องล็อกใส่กล่องเย็นได้ ต้นทุนไม่เกิน 25,000 บาท">
+<meta property="og:title" content="ARIC Hospital Logistics Robot">
+<meta property="og:description" content="A hospital logistics robot for inpatient wards and outpatient clinics: rides the lift, carries a locked box that fits an ice box, parts under 25,000 baht. A concept from ARIC, Mae Fah Luang University.">
 <meta property="og:type" content="website">
 <link rel="icon" href="aric_logo_mark.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -151,6 +151,18 @@ footer li{margin-bottom:4px}
   .top img{height:26px}
 }
 @media (prefers-reduced-motion:reduce){ .anim{display:none} }
+.where .badge{display:inline-block;font:700 13px/1 "Noto Sans Thai","Noto Sans",sans-serif;padding:7px 12px;border-radius:999px;background:var(--teal-soft);color:var(--teal);margin-bottom:12px}
+.where.opd .badge{background:#fde9ec;color:var(--red-d)}
+.where ul{margin:0;padding-left:20px;color:var(--ink2)}
+.where li{margin:6px 0}
+.liftsteps{list-style:none;margin:0;padding:0;counter-reset:l;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.liftsteps li{counter-increment:l;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 16px 16px 56px;position:relative}
+.liftsteps li::before{content:counter(l);position:absolute;left:16px;top:16px;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font:700 14px/28px "Noto Sans",sans-serif;text-align:center}
+.liftsteps b{display:block}
+.liftsteps span{color:var(--ink2);font-size:14.5px}
+.card .tag{margin:0 0 6px}
+@media (max-width:900px){.liftsteps{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.liftsteps{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -170,68 +182,58 @@ footer li{margin-bottom:4px}
   <div class="wrap">
     <div>
       <span class="eyebrow" data-en="ARIC · Concept prototype">ARIC · แนวคิดต้นแบบ</span>
-      <h1 data-en="Ward Logistics Robot<small>Medicine and supply delivery on hospital wards</small>">หุ่นยนต์ขนส่ง<br>ในหอผู้ป่วย<small>Ward Logistics Robot</small></h1>
-      <p class="lead" data-en="A robot that carries medicine, supplies, linen and specimens between the pharmacy, the store, the nurse station and patient rooms, so nurses walk less and spend more time with patients.">หุ่นยนต์ที่ขนยา เวชภัณฑ์ ผ้า และสิ่งส่งตรวจ ระหว่างห้องยา คลังพัสดุ จุดพยาบาล และห้องผู้ป่วย เพื่อให้พยาบาลเดินน้อยลง และมีเวลาดูแลผู้ป่วยมากขึ้น</p>
+      <h1 data-en="Hospital Logistics Robot<small>Deliveries for inpatient wards and outpatient clinics</small>">หุ่นยนต์ขนส่ง<br>ในโรงพยาบาล<small>Hospital Logistics Robot</small></h1>
+      <p class="lead" data-en="One robot for the whole hospital: it carries medicine, supplies, specimens, documents and cold items between the pharmacy, the lab, the store, inpatient wards (IPD) and outpatient clinics (OPD), on any floor by lift, so staff walk less and spend more time with patients.">หุ่นยนต์ตัวเดียวสำหรับทั้งโรงพยาบาล ขนยา เวชภัณฑ์ สิ่งส่งตรวจ เอกสาร และของที่ต้องแช่เย็น ระหว่างห้องยา ห้องแล็บ คลังพัสดุ หอผู้ป่วยใน (IPD) และแผนกผู้ป่วยนอก (OPD) ข้ามชั้นด้วยลิฟต์ได้ เพื่อให้บุคลากรเดินน้อยลง และมีเวลาดูแลผู้ป่วยมากขึ้น</p>
       <ul class="chips">
+        <li data-en="Works in <b>IPD and OPD</b>">ใช้ได้ทั้ง <b>IPD และ OPD</b></li>
+        <li data-en="Locked box that fits an <b>ice box</b>">กล่องล็อก ใส่<b>กล่องเย็น</b>ได้</li>
+        <li data-en="Rides the <b>lift</b> between floors">ขึ้น<b>ลิฟต์</b>ข้ามชั้นได้</li>
+        <li data-en="Opened by <b>PIN / QR</b>">เปิดด้วย <b>PIN / QR</b></li>
         <li data-en="Parts under <b>฿25,000</b>">ต้นทุนอุปกรณ์ไม่เกิน <b>฿25,000</b></li>
-        <li data-en="Locked drawers, opened by <b>PIN / QR</b>">ลิ้นชักล็อก เปิดด้วย <b>PIN / QR</b></li>
-        <li data-en="Built from <b>open-source</b> designs">สร้างจากแบบ<b>โอเพนซอร์ส</b></li>
-        <li data-en="Prototype in <b>4 months</b>">ต้นแบบภายใน <b>4 เดือน</b></li>
       </ul>
     </div>
     <div class="hero-art">
       <div id="hero3d" hidden><span class="hint" data-en="Drag to look around">ลากเพื่อหมุนดูรอบ ๆ</span></div>
-      <svg id="heroFallback" viewBox="0 0 420 380" role="img" aria-label="Illustration of the ward logistics robot">
+      <svg id="heroFallback" viewBox="0 0 420 380" role="img" aria-label="Illustration of the hospital logistics robot">
         <defs>
           <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e9edf2"/></linearGradient>
           <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef1f5"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
         </defs>
         <rect x="0" y="300" width="420" height="80" fill="url(#floor)"/>
         <ellipse cx="210" cy="318" rx="140" ry="14" fill="#16202c" opacity=".10"/>
-        <!-- mast + screen -->
-        <rect x="196" y="40" width="10" height="60" rx="3" fill="#9aa6b4"/>
-        <rect x="160" y="22" width="84" height="54" rx="8" fill="#16202c"/>
-        <rect x="166" y="28" width="72" height="42" rx="4" fill="#0f7c7a"/>
-        <text x="202" y="47" text-anchor="middle" font-family="Noto Sans" font-weight="700" font-size="11" fill="#fff">ROOM 12</text>
-        <text x="202" y="62" text-anchor="middle" font-family="Noto Sans" font-size="9" fill="#cfeeed">on the way</text>
-        <!-- lidar -->
-        <rect x="282" y="78" width="40" height="14" rx="7" fill="#16202c"/>
-        <rect x="290" y="70" width="24" height="10" rx="4" fill="#3d4a5a"/>
-        <path d="M322 84 L392 60 M322 84 L398 84 M322 84 L392 108" stroke="#C8102E" stroke-width="1.5" opacity=".55" stroke-dasharray="3 4"/>
-        <!-- body -->
-        <rect x="96" y="92" width="232" height="178" rx="18" fill="url(#body)" stroke="#cfd6df" stroke-width="2"/>
-        <!-- status strip -->
-        <rect x="108" y="100" width="208" height="6" rx="3" fill="#0f7c7a"/>
-        <!-- drawers -->
-        <g stroke="#cfd6df" stroke-width="2" fill="#fff">
-          <rect x="112" y="116" width="200" height="44" rx="8"/>
-          <rect x="112" y="166" width="200" height="44" rx="8"/>
-          <rect x="112" y="216" width="200" height="44" rx="8"/>
-        </g>
-        <g fill="#16202c" opacity=".75">
-          <rect x="186" y="134" width="52" height="7" rx="3.5"/>
-          <rect x="186" y="184" width="52" height="7" rx="3.5"/>
-          <rect x="186" y="234" width="52" height="7" rx="3.5"/>
-        </g>
-        <!-- lock icons -->
-        <g fill="none" stroke="#C8102E" stroke-width="2">
-          <rect x="286" y="132" width="14" height="11" rx="2"/><path d="M289 132v-4a4 4 0 0 1 8 0v4"/>
-          <rect x="286" y="182" width="14" height="11" rx="2"/><path d="M289 182v-4a4 4 0 0 1 8 0v4"/>
-          <rect x="286" y="232" width="14" height="11" rx="2"/><path d="M289 232v-4a4 4 0 0 1 8 0v4"/>
-        </g>
+        <!-- mast + screen (back) -->
+        <rect x="76" y="80" width="8" height="182" rx="3" fill="#9aa6b4"/>
+        <rect x="36" y="28" width="88" height="56" rx="8" fill="#16202c"/>
+        <rect x="42" y="34" width="76" height="44" rx="4" fill="#0f7c7a"/>
+        <text x="80" y="54" text-anchor="middle" font-family="Noto Sans" font-weight="700" font-size="11" fill="#fff">TO LAB</text>
+        <text x="80" y="69" text-anchor="middle" font-family="Noto Sans" font-size="9" fill="#cfeeed">on the way</text>
+        <!-- ice box peeking out -->
+        <rect x="136" y="72" width="150" height="60" rx="8" fill="#2f7fd1"/>
+        <rect x="132" y="66" width="158" height="16" rx="6" fill="#ffffff" stroke="#cfd6df" stroke-width="2"/>
+        <rect x="190" y="58" width="42" height="10" rx="5" fill="none" stroke="#16202c" stroke-width="3"/>
+        <!-- box body -->
+        <rect x="96" y="110" width="232" height="160" rx="16" fill="url(#body)" stroke="#cfd6df" stroke-width="2"/>
+        <rect x="112" y="122" width="200" height="4" rx="2" fill="#e3e6eb"/>
+        <!-- open lid -->
+        <rect x="94" y="98" width="238" height="14" rx="6" fill="#ffffff" stroke="#cfd6df" stroke-width="2" transform="rotate(-24 96 110)"/>
+        <!-- keypad / QR -->
+        <rect x="248" y="150" width="58" height="62" rx="8" fill="#16202c"/>
+        <rect x="255" y="157" width="44" height="22" rx="3" fill="#0f7c7a"/>
+        <g fill="#9aa6b4"><circle cx="262" cy="190" r="3"/><circle cx="277" cy="190" r="3"/><circle cx="292" cy="190" r="3"/><circle cx="262" cy="202" r="3"/><circle cx="277" cy="202" r="3"/><circle cx="292" cy="202" r="3"/></g>
+        <circle cx="277" cy="226" r="5" fill="#2bb3a8"/>
         <!-- camera -->
-        <rect x="318" y="118" width="18" height="26" rx="5" fill="#16202c"/>
-        <circle cx="327" cy="131" r="5" fill="#0f7c7a"/>
+        <rect x="326" y="140" width="16" height="26" rx="5" fill="#16202c"/>
+        <circle cx="334" cy="153" r="5" fill="#0f7c7a"/>
         <!-- e-stop -->
-        <circle cx="124" cy="104" r="11" fill="#E4B04A"/>
-        <circle cx="124" cy="104" r="7" fill="#C8102E"/>
+        <circle cx="96" cy="150" r="11" fill="#E4B04A"/>
+        <circle cx="96" cy="150" r="7" fill="#C8102E"/>
+        <!-- lidar front low -->
+        <rect x="330" y="240" width="30" height="18" rx="6" fill="#16202c"/>
+        <path d="M360 249 L410 232 M360 249 L414 249 M360 249 L410 266" stroke="#C8102E" stroke-width="1.5" opacity=".55" stroke-dasharray="3 4"/>
         <!-- base -->
         <rect x="88" y="262" width="248" height="26" rx="10" fill="#16202c"/>
         <circle cx="132" cy="292" r="24" fill="#2b3644"/><circle cx="132" cy="292" r="10" fill="#9aa6b4"/>
         <circle cx="292" cy="292" r="24" fill="#2b3644"/><circle cx="292" cy="292" r="10" fill="#9aa6b4"/>
-        <!-- medicine box peeking -->
-        <rect x="40" y="226" width="44" height="34" rx="4" fill="#fff" stroke="#cfd6df" stroke-width="2"/>
-        <path d="M62 236v14M55 243h14" stroke="#C8102E" stroke-width="3" stroke-linecap="round"/>
       </svg>
     </div>
   </div>
@@ -242,15 +244,15 @@ footer li{margin-bottom:4px}
   <div class="wrap split">
     <div>
       <span class="eyebrow" data-en="The problem">ปัญหา</span>
-      <h2 data-en="Nurses are also the ward's couriers">พยาบาลต้องเป็นทั้งผู้ดูแล<span class="nw">และคนส่งของ</span></h2>
-      <p class="sub" data-en="On many wards, nurses and assistants walk back and forth to fetch and return items many times a shift. Every trip is time away from patients.">ในหอผู้ป่วยหลายแห่ง พยาบาลและผู้ช่วยต้องเดินไปรับ-ส่งของหลายรอบในแต่ละเวร ทุกครั้งที่เดินไป คือเวลาที่ไม่ได้อยู่กับผู้ป่วย</p>
+      <h2 data-en="Hospital staff are also its couriers">บุคลากรต้องเป็นทั้งผู้ดูแล<span class="nw">และคนส่งของ</span></h2>
+      <p class="sub" data-en="On wards and in outpatient clinics, nurses, assistants and porters walk back and forth to fetch and return items all day. Every trip is time away from patients.">ทั้งในหอผู้ป่วยและแผนกผู้ป่วยนอก พยาบาล ผู้ช่วย และพนักงานเปล ต้องเดินรับ-ส่งของไปมาตลอดวัน ทุกครั้งที่เดินไป คือเวลาที่ไม่ได้อยู่กับผู้ป่วย</p>
       <p class="quote" data-en="A robot cannot care for patients, but it can do the walking, so people can do the caring.">หุ่นยนต์ดูแลผู้ป่วยแทนคนไม่ได้ แต่เดินแทนได้ เพื่อให้คนได้ดูแลผู้ป่วยเต็มที่</p>
     </div>
     <ul class="pain">
-      <li><span class="n">1</span><span data-en="<b>Repeated trips</b> between the pharmacy, the store, the lab and the ward, often for one or two items at a time.">เดินซ้ำ ๆ ระหว่างห้องยา คลังพัสดุ ห้องแล็บ และหอผู้ป่วย หลายครั้งเพื่อของเพียงชิ้นหรือสองชิ้น</span></li>
-      <li><span class="n">2</span><span data-en="<b>Care is interrupted</b> whenever someone has to leave the ward to fetch something.">งานดูแลผู้ป่วยสะดุด ทุกครั้งที่ต้องมีคนออกจากหอผู้ป่วยไปรับของ</span></li>
-      <li><span class="n">3</span><span data-en="<b>Medicine and specimens need a clear chain of custody</b>: who sent it, who received it, and when.">ยาและสิ่งส่งตรวจต้องตรวจสอบย้อนกลับได้ว่าใครส่ง ใครรับ และเมื่อไร</span></li>
-      <li><span class="n">4</span><span data-en="<b>Night shifts run with fewer staff</b>, so every walk away from the ward costs more.">เวรดึกมีคนน้อย การเดินออกจากหอผู้ป่วยแต่ละครั้งจึงกระทบงานมากขึ้น</span></li>
+      <li><span class="n">1</span><span data-en="<b>Repeated trips</b> between the pharmacy, the store, the lab, the wards and the clinics, often for one or two items at a time.">เดินซ้ำ ๆ ระหว่างห้องยา คลังพัสดุ ห้องแล็บ หอผู้ป่วย และห้องตรวจ หลายครั้งเพื่อของเพียงชิ้นหรือสองชิ้น</span></li>
+      <li><span class="n">2</span><span data-en="<b>OPD mornings are a rush</b>: specimens from clinics and blood-draw points must reach the lab quickly while patients keep arriving.">ช่วงเช้าที่ OPD งานเร่งที่สุด สิ่งส่งตรวจจากห้องตรวจและจุดเจาะเลือดต้องถึงห้องแล็บโดยเร็ว ขณะที่ผู้ป่วยยังทยอยเข้ามา</span></li>
+      <li><span class="n">3</span><span data-en="<b>Cold items must stay cold</b>: vaccines, insulin and some specimens need an ice box and a record of the temperature.">ของที่ต้องแช่เย็นต้องเย็นตลอดทาง เช่น วัคซีน อินซูลิน และสิ่งส่งตรวจบางชนิด ต้องใช้กล่องเย็นและบันทึกอุณหภูมิ</span></li>
+      <li><span class="n">4</span><span data-en="<b>Medicine and specimens need a clear chain of custody</b>: who sent it, who received it, and when.">ยาและสิ่งส่งตรวจต้องตรวจสอบย้อนกลับได้ว่าใครส่ง ใครรับ และเมื่อไร</span></li>
     </ul>
   </div>
 </section>
@@ -259,28 +261,127 @@ footer li{margin-bottom:4px}
 <section class="alt">
   <div class="wrap">
     <span class="eyebrow" data-en="What it carries">สิ่งที่ขนส่ง</span>
-    <h2 data-en="Four kinds of ward deliveries">งานขนส่ง 4 ประเภทในหอผู้ป่วย</h2>
-    <p class="sub" data-en="Each drawer locks separately, so medicine, clean supplies and specimens never mix.">ลิ้นชักแต่ละช่องล็อกแยกกัน ยา ของสะอาด และสิ่งส่งตรวจจึงไม่ปะปนกัน</p>
-    <div class="grid g4">
+    <h2 data-en="Six kinds of deliveries across the hospital">งานขนส่ง 6 ประเภททั่วโรงพยาบาล</h2>
+    <p class="sub" data-en="One locked box: fit trays for dry items, or drop in an ice box for anything that must stay cold.">กล่องล็อกใบเดียว ใส่ถาดแบ่งช่องสำหรับของทั่วไป หรือวางกล่องเย็นลงไปสำหรับของที่ต้องแช่เย็น</p>
+    <div class="grid g3">
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="8" rx="4"/><path d="M12 8v8"/></svg></div>
         <h3 data-en="Medicine">ยา</h3>
-        <p data-en="From the pharmacy to the nurse station or a patient's room, in a locked drawer.">จากห้องยาไปยังจุดพยาบาลหรือห้องผู้ป่วย ในลิ้นชักที่ล็อกไว้</p>
+        <p data-en="From the pharmacy to ward nurse stations and OPD clinics.">จากห้องยาไปยังจุดพยาบาลในหอผู้ป่วยและห้องตรวจ OPD</p>
       </div>
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/></svg></div>
         <h3 data-en="Supplies">เวชภัณฑ์</h3>
-        <p data-en="Dressings, syringes, gloves and other items from the store to the ward.">ผ้าก๊อซ เข็มฉีดยา ถุงมือ และของใช้อื่น จากคลังพัสดุมายังหอผู้ป่วย</p>
-      </div>
-      <div class="card">
-        <div class="ico"><svg viewBox="0 0 24 24"><path d="M6 4h12l2 5H4z"/><path d="M5 9v11h14V9"/><path d="M9 13h6"/></svg></div>
-        <h3 data-en="Linen">ผ้า</h3>
-        <p data-en="Clean linen to rooms, and used linen back to collection points.">ผ้าสะอาดไปยังห้องผู้ป่วย และผ้าใช้แล้วกลับไปยังจุดรวบรวม</p>
+        <p data-en="Dressings, syringes, gloves and other items from the store to wards and clinics.">ผ้าก๊อซ เข็มฉีดยา ถุงมือ และของใช้อื่น จากคลังพัสดุไปยังหอผู้ป่วยและห้องตรวจ</p>
       </div>
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M7 15h10"/></svg></div>
         <h3 data-en="Specimens">สิ่งส่งตรวจ</h3>
-        <p data-en="From the ward to the lab, with a record of who sent and who received each one.">จากหอผู้ป่วยไปห้องแล็บ พร้อมบันทึกว่าใครส่งและใครรับ</p>
+        <p data-en="From wards, OPD clinics and blood-draw points to the lab, with a record of who sent and who received each one.">จากหอผู้ป่วย ห้องตรวจ OPD และจุดเจาะเลือดไปห้องแล็บ พร้อมบันทึกว่าใครส่งและใครรับ</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M3 8h18M9 5h6v3H9zM12 11v6M9.5 12.5l5 3M14.5 12.5l-5 3"/></svg></div>
+        <h3 data-en="Cold items">ของแช่เย็น</h3>
+        <p data-en="Vaccines, insulin and chilled specimens travel in an ice box, with the temperature logged on every trip.">วัคซีน อินซูลิน และสิ่งส่งตรวจที่ต้องแช่เย็น เดินทางในกล่องเย็น พร้อมบันทึกอุณหภูมิทุกเที่ยว</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg></div>
+        <h3 data-en="Documents">เอกสาร</h3>
+        <p data-en="Forms and paperwork between clinics, the pharmacy and records, kept in the locked box.">แบบฟอร์มและเอกสารระหว่างห้องตรวจ ห้องยา และงานเวชระเบียน ในกล่องที่ล็อกไว้</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M6 4h12l2 5H4z"/><path d="M5 9v11h14V9"/><path d="M9 13h6"/></svg></div>
+        <h3 data-en="Linen">ผ้า</h3>
+        <p data-en="Clean linen to wards, and used linen back to collection points.">ผ้าสะอาดไปยังหอผู้ป่วย และผ้าใช้แล้วกลับไปยังจุดรวบรวม</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IPD + OPD -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow" data-en="Where it works">ใช้งานที่ไหน</span>
+    <h2 data-en="One robot, inpatient and outpatient">หุ่นตัวเดียว ใช้ได้ทั้งผู้ป่วยในและผู้ป่วยนอก</h2>
+    <p class="sub" data-en="The same robot and the same app serve both sides of the hospital. Only the map and the list of stops change.">หุ่นยนต์และแอปชุดเดียวกันให้บริการได้ทั้งสองฝั่งของโรงพยาบาล เปลี่ยนเพียงแผนที่และรายชื่อจุดรับ-ส่ง</p>
+    <div class="grid g2">
+      <div class="card where">
+        <span class="badge" data-en="IPD · inpatient wards">IPD · หอผู้ป่วยใน</span>
+        <ul>
+          <li data-en="Medicine from the pharmacy to the nurse station">ยาจากห้องยาถึงจุดพยาบาล</li>
+          <li data-en="Supplies from the store, top-ups through the day">เวชภัณฑ์จากคลังพัสดุ เติมได้ตลอดวัน</li>
+          <li data-en="Specimens from the ward to the lab">สิ่งส่งตรวจจากหอผู้ป่วยไปห้องแล็บ</li>
+          <li data-en="Night runs when there are fewer staff">ส่งของช่วงกลางคืนที่มีบุคลากรน้อย</li>
+        </ul>
+      </div>
+      <div class="card where opd">
+        <span class="badge" data-en="OPD · outpatient clinics">OPD · แผนกผู้ป่วยนอก</span>
+        <ul>
+          <li data-en="Specimens from clinics and blood-draw points to the lab, in the ice box">สิ่งส่งตรวจจากห้องตรวจและจุดเจาะเลือดไปห้องแล็บ ในกล่องเย็น</li>
+          <li data-en="Vaccines from the pharmacy to the vaccine clinic, in the ice box">วัคซีนจากห้องยาถึงคลินิกวัคซีน ในกล่องเย็น</li>
+          <li data-en="Medicine and supplies to exam rooms">ยาและเวชภัณฑ์ถึงห้องตรวจ</li>
+          <li data-en="Documents between clinics, the pharmacy and records">เอกสารระหว่างห้องตรวจ ห้องยา และงานเวชระเบียน</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIFT -->
+<section class="alt">
+  <div class="wrap">
+    <span class="eyebrow" data-en="Between floors">ข้ามชั้น</span>
+    <h2 data-en="It rides the lift">ขึ้นลิฟต์ข้ามชั้นได้</h2>
+    <p class="sub" data-en="Wards, clinics, the lab and the pharmacy are often on different floors, so the robot is sized to fit a standard passenger lift: about 60 × 45 cm, smaller than a wheelchair.">หอผู้ป่วย ห้องตรวจ ห้องแล็บ และห้องยามักอยู่คนละชั้น หุ่นยนต์จึงออกแบบให้เข้าลิฟต์โดยสารมาตรฐานได้ ขนาดฐานประมาณ 60 × 45 cm เล็กกว่ารถเข็นผู้ป่วย</p>
+    <ol class="liftsteps">
+      <li><b data-en="Wait">รอลิฟต์</b><span data-en="It waits beside the lift door, out of the way.">จอดรอข้างประตูลิฟต์ ไม่ขวางทาง</span></li>
+      <li><b data-en="Enter">เข้าลิฟต์</b><span data-en="LiDAR sees the door open and checks there is room. Patients, beds and wheelchairs always go first.">LiDAR เห็นว่าประตูเปิดและมีที่ว่างพอ ผู้ป่วย เตียง และรถเข็นได้ไปก่อนเสมอ</span></li>
+      <li><b data-en="Ride">โดยสาร</b><span data-en="A pressure sensor tells which floor it is on as the lift moves.">เซนเซอร์ความกดอากาศบอกว่าอยู่ชั้นใดขณะลิฟต์เคลื่อนที่</span></li>
+      <li><b data-en="Exit">ออกจากลิฟต์</b><span data-en="At the right floor it drives out and switches to that floor's map.">ถึงชั้นที่ต้องการ วิ่งออกและเปลี่ยนไปใช้แผนที่ของชั้นนั้น</span></li>
+    </ol>
+    <div class="grid g2" style="margin-top:20px">
+      <div class="card"><span class="tag" data-en="Prototype">ต้นแบบ</span><h3 data-en="Stage 1: it asks for help">ระยะที่ 1: ขอให้คนช่วยกดลิฟต์</h3><p data-en="The screen and a short voice message ask a person nearby to press the button and the floor. No changes to the lift are needed, so it can be tried on day one.">หน้าจอและเสียงพูดสั้น ๆ ขอให้คนที่อยู่ใกล้ช่วยกดเรียกลิฟต์และกดชั้น ไม่ต้องดัดแปลงลิฟต์ จึงทดลองได้ทันที</p></div>
+      <div class="card"><span class="tag later" data-en="Next stage">ระยะถัดไป</span><h3 data-en="Stage 2: it calls the lift itself">ระยะที่ 2: เรียกลิฟต์ได้เอง</h3><p data-en="A small lift-interface box, installed with the hospital's engineers and the lift company, lets the robot call the lift and choose the floor. Open-RMF already supports lifts this way.">กล่องเชื่อมต่อลิฟต์ขนาดเล็ก ติดตั้งร่วมกับฝ่ายวิศวกรรมของโรงพยาบาลและบริษัทลิฟต์ ทำให้หุ่นยนต์เรียกลิฟต์และเลือกชั้นได้เอง ซึ่ง Open-RMF รองรับการทำงานแบบนี้อยู่แล้ว</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- THE BOX -->
+<section>
+  <div class="wrap inside">
+    <div class="card" style="padding:16px">
+      <svg viewBox="0 0 420 300" role="img" aria-label="The cargo box in two set-ups: trays, or an ice box">
+        <g font-family="Noto Sans Thai, Noto Sans" font-weight="700" font-size="14" fill="#16202c" text-anchor="middle">
+          <text x="105" y="26" data-en="Trays">ใส่ถาด</text>
+          <text x="315" y="26" data-en="Ice box">ใส่กล่องเย็น</text>
+        </g>
+        <!-- left: open box with trays -->
+        <rect x="20" y="110" width="170" height="150" rx="12" fill="#fff" stroke="#cfd6df" stroke-width="2"/>
+        <rect x="18" y="96" width="174" height="12" rx="5" fill="#fff" stroke="#cfd6df" stroke-width="2" transform="rotate(-28 20 108)"/>
+        <rect x="34" y="122" width="142" height="30" rx="5" fill="#e6f3f2" stroke="#0f7c7a"/>
+        <rect x="34" y="160" width="68" height="30" rx="5" fill="#fde9ec" stroke="#C8102E"/>
+        <rect x="108" y="160" width="68" height="30" rx="5" fill="#fff4dc" stroke="#E4B04A"/>
+        <rect x="34" y="198" width="142" height="48" rx="5" fill="#f5f6f8" stroke="#cfd6df"/>
+        <!-- right: open box with ice box -->
+        <rect x="230" y="110" width="170" height="150" rx="12" fill="#fff" stroke="#cfd6df" stroke-width="2"/>
+        <rect x="228" y="96" width="174" height="12" rx="5" fill="#fff" stroke="#cfd6df" stroke-width="2" transform="rotate(-28 230 108)"/>
+        <rect x="248" y="128" width="134" height="114" rx="10" fill="#2f7fd1"/>
+        <rect x="244" y="120" width="142" height="18" rx="6" fill="#fff" stroke="#cfd6df" stroke-width="2"/>
+        <rect x="296" y="112" width="38" height="10" rx="5" fill="none" stroke="#16202c" stroke-width="3"/>
+        <rect x="268" y="160" width="52" height="30" rx="6" fill="#16202c"/>
+        <text x="294" y="181" text-anchor="middle" font-family="Noto Sans" font-weight="700" font-size="15" fill="#7fe0d6">4.2°C</text>
+        <text x="315" y="285" text-anchor="middle" font-family="Noto Sans Thai, Noto Sans" font-size="12" fill="#6b7787" data-en="temperature logged every trip">บันทึกอุณหภูมิทุกเที่ยว</text>
+        <text x="105" y="285" text-anchor="middle" font-family="Noto Sans Thai, Noto Sans" font-size="12" fill="#6b7787" data-en="removable dividers">แผ่นกั้นถอดได้</text>
+      </svg>
+    </div>
+    <div>
+      <span class="eyebrow" data-en="The box">กล่องขนส่ง</span>
+      <h2 data-en="One locked box, two set-ups">กล่องล็อกใบเดียว ใช้ได้ 2 แบบ</h2>
+      <p class="sub" data-en="Instead of fixed drawers, the robot carries one lockable box with a lid, about 50 × 35 × 35 cm inside: big enough for a standard 20–25 litre ice box.">แทนลิ้นชักแบบตายตัว หุ่นยนต์มีกล่องล็อกพร้อมฝาปิดหนึ่งใบ ขนาดภายในประมาณ 50 × 35 × 35 cm ใส่กล่องเย็นขนาดมาตรฐาน 20–25 ลิตรได้</p>
+      <div class="grid" style="gap:12px">
+        <div class="card"><h3 data-en="Trays for dry items">ถาดสำหรับของทั่วไป</h3><p data-en="Removable dividers keep medicine, supplies and documents apart.">แผ่นกั้นแบบถอดได้ แยกยา เวชภัณฑ์ และเอกสารไม่ให้ปะปนกัน</p></div>
+        <div class="card"><h3 data-en="Ice box for cold items">กล่องเย็นสำหรับของแช่เย็น</h3><p data-en="Drop in an ice box with ice packs. A small sensor inside records the temperature, and the reading is saved with the delivery.">วางกล่องเย็นพร้อมเจลเย็นลงไป เซนเซอร์ขนาดเล็กภายในวัดอุณหภูมิ และบันทึกค่าไว้กับการส่งแต่ละครั้ง</p></div>
+        <div class="card"><h3 data-en="One lock, opened by the receiver">ล็อกเดียว เปิดโดยผู้รับ</h3><p data-en="The lid stays locked on the way and opens only with the receiver's PIN or QR code.">ฝาล็อกตลอดทาง และเปิดได้ด้วย PIN หรือ QR ของผู้รับเท่านั้น</p></div>
       </div>
     </div>
   </div>
@@ -291,63 +392,63 @@ footer li{margin-bottom:4px}
   <div class="wrap">
     <span class="eyebrow" data-en="How it works">การทำงาน</span>
     <h2 data-en="From request to receipt">ตั้งแต่สั่งจนถึงมือผู้รับ</h2>
-    <p class="sub" data-en="One example route: the pharmacy sends medicine to Room 12.">ตัวอย่างเส้นทาง: ห้องยาส่งยาไปยังห้อง 12</p>
+    <p class="sub" data-en="One example route: an OPD clinic sends chilled specimens to the lab in the ice box.">ตัวอย่างเส้นทาง: ห้องตรวจ OPD ส่งสิ่งส่งตรวจในกล่องเย็นไปห้องแล็บ</p>
     <div class="how">
       <div class="map">
-        <svg viewBox="0 0 640 380" role="img" aria-label="Ward map with the robot's delivery route">
+        <svg viewBox="0 0 640 380" role="img" aria-label="Hospital floor map with the robot's delivery route">
           <rect x="0" y="0" width="640" height="380" rx="12" fill="#f5f6f8"/>
-          <!-- corridor -->
           <rect x="20" y="160" width="600" height="64" rx="6" fill="#ffffff" stroke="#e3e6eb"/>
-          <!-- top rooms -->
-          <g fill="#ffffff" stroke="#cfd6df" stroke-width="1.5">
-            <rect x="20" y="20" width="136" height="130" rx="8"/>
-            <rect x="168" y="20" width="136" height="130" rx="8"/>
-            <rect x="316" y="20" width="136" height="130" rx="8"/>
-            <rect x="464" y="20" width="156" height="130" rx="8"/>
-          </g>
-          <!-- bottom rooms -->
-          <rect x="20" y="234" width="156" height="126" rx="8" fill="#fde9ec" stroke="#C8102E" stroke-width="1.5"/>
-          <rect x="188" y="234" width="170" height="126" rx="8" fill="#e6f3f2" stroke="#0f7c7a" stroke-width="1.5"/>
+          <!-- top row -->
+          <rect x="20" y="20" width="136" height="130" rx="8" fill="#ffffff" stroke="#cfd6df" stroke-width="1.5"/>
+          <rect x="168" y="20" width="136" height="130" rx="8" fill="#ffffff" stroke="#cfd6df" stroke-width="1.5"/>
+          <rect x="316" y="20" width="136" height="130" rx="8" fill="#fde9ec" stroke="#C8102E" stroke-width="1.5"/>
+          <rect x="464" y="20" width="156" height="130" rx="8" fill="#e6f3f2" stroke="#0f7c7a" stroke-width="1.5"/>
+          <!-- bottom row -->
+          <rect x="20" y="234" width="156" height="126" rx="8" fill="#ffffff" stroke="#cfd6df" stroke-width="1.5"/>
+          <rect x="188" y="234" width="170" height="126" rx="8" fill="#ffffff" stroke="#cfd6df" stroke-width="1.5"/>
           <rect x="370" y="234" width="120" height="126" rx="8" fill="#ffffff" stroke="#cfd6df" stroke-width="1.5"/>
           <rect x="502" y="234" width="118" height="126" rx="8" fill="#fff4dc" stroke="#E4B04A" stroke-width="1.5"/>
-          <!-- beds -->
-          <g fill="#e3e6eb"><rect x="44" y="56" width="34" height="62" rx="5"/><rect x="96" y="56" width="34" height="62" rx="5"/><rect x="192" y="56" width="34" height="62" rx="5"/><rect x="244" y="56" width="34" height="62" rx="5"/><rect x="340" y="56" width="34" height="62" rx="5"/><rect x="392" y="56" width="34" height="62" rx="5"/></g>
-          <rect x="528" y="56" width="34" height="62" rx="5" fill="#cfeeed"/>
-          <g font-family="Noto Sans Thai, Noto Sans" font-weight="600" font-size="15" fill="#16202c" text-anchor="middle">
-            <text x="88" y="142" data-en="Room 9">ห้อง 9</text>
-            <text x="236" y="142" data-en="Room 10">ห้อง 10</text>
-            <text x="384" y="142" data-en="Room 11">ห้อง 11</text>
-            <text x="542" y="142" fill="#0f7c7a" data-en="Room 12">ห้อง 12</text>
-            <text x="98" y="304" fill="#7A0C1E" data-en="Pharmacy">ห้องยา</text>
-            <text x="273" y="304" fill="#0f7c7a" data-en="Nurse station">จุดพยาบาล</text>
-            <text x="430" y="304" data-en="Store">คลังพัสดุ</text>
-            <text x="561" y="304" fill="#8a5a00" data-en="Charging">จุดชาร์จ</text>
+          <!-- room contents -->
+          <g fill="#e3e6eb">
+            <rect x="44" y="50" width="30" height="58" rx="5"/><rect x="100" y="50" width="30" height="58" rx="5"/>
+            <rect x="186" y="54" width="54" height="22" rx="4"/><rect x="256" y="46" width="28" height="58" rx="5"/>
+            <rect x="334" y="54" width="54" height="22" rx="4"/>
+            <rect x="482" y="44" width="120" height="18" rx="4"/>
+            <rect x="40" y="258" width="116" height="20" rx="4"/><rect x="390" y="258" width="80" height="20" rx="4"/>
           </g>
-          <!-- route -->
-          <path id="route" d="M561 250 L561 192 L98 192 L98 250 L98 192 L542 192 L542 150" fill="none" stroke="#C8102E" stroke-width="3" stroke-dasharray="7 7" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/>
-          <!-- step markers -->
+          <rect x="404" y="46" width="28" height="58" rx="5" fill="#f6c9d1"/>
+          <g fill="#0f7c7a" opacity=".55"><circle cx="500" cy="84" r="7"/><circle cx="522" cy="84" r="7"/><circle cx="544" cy="84" r="7"/></g>
+          <g font-family="Noto Sans Thai, Noto Sans" font-weight="600" font-size="15" fill="#16202c" text-anchor="middle">
+            <text x="88" y="138" data-en="IPD ward">หอผู้ป่วยใน</text>
+            <text x="236" y="138" data-en="OPD 1">ห้องตรวจ OPD 1</text>
+            <text x="384" y="138" fill="#7A0C1E" data-en="OPD 2">ห้องตรวจ OPD 2</text>
+            <text x="542" y="138" fill="#0f7c7a" data-en="Lab">ห้องแล็บ</text>
+            <text x="98" y="310" data-en="Pharmacy">ห้องยา</text>
+            <text x="273" y="310" data-en="Blood draw">จุดเจาะเลือด</text>
+            <text x="430" y="310" data-en="Store">คลังพัสดุ</text>
+            <text x="561" y="310" fill="#8a5a00" data-en="Charging">จุดชาร์จ</text>
+          </g>
+          <path id="route" d="M561 250 L561 192 L384 192 L384 150 L384 192 L542 192 L542 150" fill="none" stroke="#C8102E" stroke-width="3" stroke-dasharray="7 7" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/>
           <g font-family="Noto Sans" font-weight="700" font-size="13" fill="#fff" text-anchor="middle">
-            <circle cx="98" cy="258" r="13" fill="#16202c"/><text x="98" y="263">2</text>
-            <circle cx="320" cy="192" r="13" fill="#16202c"/><text x="320" y="197">3</text>
+            <circle cx="384" cy="160" r="13" fill="#16202c"/><text x="384" y="165">2</text>
+            <circle cx="463" cy="192" r="13" fill="#16202c"/><text x="463" y="197">3</text>
             <circle cx="542" cy="160" r="13" fill="#16202c"/><text x="542" y="165">4</text>
             <circle cx="586" cy="258" r="13" fill="#16202c"/><text x="586" y="263">5</text>
           </g>
-          <!-- moving robot -->
           <g class="anim">
             <g>
               <rect x="-13" y="-11" width="26" height="22" rx="5" fill="#C8102E"/>
-              <rect x="-8" y="-6" width="16" height="4" rx="2" fill="#fff"/>
-              <rect x="-8" y="1" width="16" height="4" rx="2" fill="#fff"/>
-              <animateMotion dur="14s" repeatCount="indefinite" keyPoints="0;0.06;0.5;0.62;0.62;1;1" keyTimes="0;0.06;0.38;0.46;0.54;0.9;1" calcMode="linear"><mpath href="#route"/></animateMotion>
+              <rect x="-8" y="-6" width="16" height="12" rx="3" fill="#2f7fd1"/>
+              <animateMotion dur="12s" repeatCount="indefinite" keyPoints="0;0.534;0.534;1;1" keyTimes="0;0.4;0.52;0.88;1" calcMode="linear"><mpath href="#route"/></animateMotion>
             </g>
           </g>
         </svg>
       </div>
       <ol class="steps">
-        <li><b data-en="Request">สั่งงาน</b><span data-en="A nurse or pharmacist creates a delivery on a tablet or phone: what, from where, to whom.">พยาบาลหรือเภสัชกรสร้างคำสั่งบนแท็บเล็ตหรือโทรศัพท์: ส่งอะไร จากที่ไหน ถึงใคร</span></li>
-        <li><b data-en="Load and lock">ใส่ของและล็อก</b><span data-en="The robot comes to the pharmacy. Staff load the drawer, and it locks.">หุ่นยนต์มารับที่ห้องยา เจ้าหน้าที่ใส่ของในลิ้นชัก แล้วลิ้นชักล็อกทันที</span></li>
-        <li><b data-en="Drive safely">เดินทางอย่างปลอดภัย</b><span data-en="It follows the mapped corridor, slows down near people and waits when the way is blocked.">วิ่งตามแผนที่ทางเดิน ชะลอความเร็วเมื่อใกล้คน และรอเมื่อทางถูกกีดขวาง</span></li>
-        <li><b data-en="Hand over">ส่งมอบ</b><span data-en="The receiver unlocks the drawer with a PIN or QR code. The delivery is recorded.">ผู้รับปลดล็อกด้วย PIN หรือ QR และระบบบันทึกการส่งมอบ</span></li>
+        <li><b data-en="Request">สั่งงาน</b><span data-en="Staff at a clinic, a ward or the pharmacy create a delivery on a tablet or phone: what, from where, to whom.">เจ้าหน้าที่ที่ห้องตรวจ หอผู้ป่วย หรือห้องยา สร้างคำสั่งบนแท็บเล็ตหรือโทรศัพท์: ส่งอะไร จากที่ไหน ถึงใคร</span></li>
+        <li><b data-en="Load and lock">ใส่ของและล็อก</b><span data-en="The robot comes to the sender. Staff put the items, or the ice box, in the box, close the lid, and it locks.">หุ่นยนต์มารับที่จุดส่ง เจ้าหน้าที่วางของหรือกล่องเย็นลงในกล่อง ปิดฝา แล้วล็อกทันที</span></li>
+        <li><b data-en="Drive safely">เดินทางอย่างปลอดภัย</b><span data-en="It follows the mapped corridor, takes the lift if the stop is on another floor, slows down near people and waits when the way is blocked.">วิ่งตามแผนที่ทางเดิน ขึ้นลิฟต์หากปลายทางอยู่ต่างชั้น ชะลอความเร็วเมื่อใกล้คน และรอเมื่อทางถูกกีดขวาง</span></li>
+        <li><b data-en="Hand over">ส่งมอบ</b><span data-en="The receiver unlocks the lid with a PIN or QR code. The delivery, and the temperature for cold items, are recorded.">ผู้รับปลดล็อกฝาด้วย PIN หรือ QR ระบบบันทึกการส่งมอบ และอุณหภูมิสำหรับของแช่เย็น</span></li>
         <li><b data-en="Return and charge">กลับและชาร์จ</b><span data-en="With no jobs waiting, it returns to its charging spot.">เมื่อไม่มีงาน หุ่นยนต์กลับไปยังจุดชาร์จเอง</span></li>
       </ol>
     </div>
@@ -359,25 +460,29 @@ footer li{margin-bottom:4px}
   <div class="wrap inside">
     <div class="card" style="padding:16px">
       <svg viewBox="0 0 420 340" role="img" aria-label="Robot parts diagram">
-        <rect x="196" y="36" width="10" height="56" rx="3" fill="#9aa6b4"/>
-        <rect x="160" y="18" width="84" height="52" rx="8" fill="#16202c"/><rect x="166" y="24" width="72" height="40" rx="4" fill="#0f7c7a"/>
-        <rect x="282" y="74" width="40" height="14" rx="7" fill="#16202c"/><rect x="290" y="66" width="24" height="10" rx="4" fill="#3d4a5a"/>
-        <rect x="96" y="88" width="232" height="170" rx="18" fill="#fff" stroke="#cfd6df" stroke-width="2"/>
-        <g stroke="#cfd6df" stroke-width="2" fill="#f5f6f8"><rect x="112" y="108" width="200" height="42" rx="8"/><rect x="112" y="156" width="200" height="42" rx="8"/><rect x="112" y="204" width="200" height="42" rx="8"/></g>
-        <rect x="318" y="112" width="18" height="26" rx="5" fill="#16202c"/><circle cx="327" cy="125" r="5" fill="#0f7c7a"/>
-        <circle cx="124" cy="98" r="11" fill="#E4B04A"/><circle cx="124" cy="98" r="7" fill="#C8102E"/>
-        <rect x="150" y="170" width="70" height="16" rx="3" fill="#3d4a5a" opacity=".25"/>
+        <rect x="76" y="70" width="8" height="182" rx="3" fill="#9aa6b4"/>
+        <rect x="36" y="18" width="88" height="56" rx="8" fill="#16202c"/><rect x="42" y="24" width="76" height="44" rx="4" fill="#0f7c7a"/>
+        <rect x="136" y="62" width="150" height="60" rx="8" fill="#2f7fd1"/>
+        <rect x="132" y="56" width="158" height="16" rx="6" fill="#ffffff" stroke="#cfd6df" stroke-width="2"/>
+        <rect x="96" y="100" width="232" height="158" rx="16" fill="#fff" stroke="#cfd6df" stroke-width="2"/>
+        <rect x="94" y="88" width="238" height="14" rx="6" fill="#ffffff" stroke="#cfd6df" stroke-width="2" transform="rotate(-24 96 100)"/>
+        <rect x="248" y="138" width="58" height="62" rx="8" fill="#16202c"/><rect x="255" y="145" width="44" height="22" rx="3" fill="#0f7c7a"/>
+        <rect x="120" y="208" width="104" height="36" rx="5" fill="none" stroke="#9aa6b4" stroke-width="2" stroke-dasharray="5 4"/>
+        <rect x="326" y="130" width="16" height="26" rx="5" fill="#16202c"/><circle cx="334" cy="143" r="5" fill="#0f7c7a"/>
+        <circle cx="96" cy="140" r="11" fill="#E4B04A"/><circle cx="96" cy="140" r="7" fill="#C8102E"/>
+        <rect x="330" y="228" width="30" height="18" rx="6" fill="#16202c"/>
         <rect x="88" y="250" width="248" height="26" rx="10" fill="#16202c"/>
         <circle cx="132" cy="280" r="24" fill="#2b3644"/><circle cx="132" cy="280" r="10" fill="#9aa6b4"/>
         <circle cx="292" cy="280" r="24" fill="#2b3644"/><circle cx="292" cy="280" r="10" fill="#9aa6b4"/>
         <g font-family="Noto Sans" font-weight="700" font-size="12" fill="#fff" text-anchor="middle">
-          <circle cx="258" cy="22" r="12" fill="#C8102E"/><text x="258" y="26">1</text>
-          <circle cx="338" cy="62" r="12" fill="#C8102E"/><text x="338" y="66">2</text>
-          <circle cx="356" cy="125" r="12" fill="#C8102E"/><text x="356" y="129">3</text>
-          <circle cx="78" cy="128" r="12" fill="#C8102E"/><text x="78" y="132">4</text>
-          <circle cx="234" cy="178" r="12" fill="#C8102E"/><text x="234" y="182">5</text>
-          <circle cx="100" cy="98" r="12" fill="#C8102E"/><text x="100" y="102">6</text>
-          <circle cx="212" cy="312" r="12" fill="#C8102E"/><text x="212" y="316">7</text>
+          <circle cx="138" cy="18" r="12" fill="#C8102E"/><text x="138" y="22">1</text>
+          <circle cx="378" cy="237" r="12" fill="#C8102E"/><text x="378" y="241">2</text>
+          <circle cx="362" cy="143" r="12" fill="#C8102E"/><text x="362" y="147">3</text>
+          <circle cx="277" cy="222" r="12" fill="#C8102E"/><text x="277" y="226">4</text>
+          <circle cx="210" cy="40" r="12" fill="#C8102E"/><text x="210" y="44">5</text>
+          <circle cx="172" cy="226" r="12" fill="#C8102E"/><text x="172" y="230">6</text>
+          <circle cx="72" cy="140" r="12" fill="#C8102E"/><text x="72" y="144">7</text>
+          <circle cx="212" cy="312" r="12" fill="#C8102E"/><text x="212" y="316">8</text>
         </g>
       </svg>
     </div>
@@ -386,12 +491,13 @@ footer li{margin-bottom:4px}
       <h2 data-en="What the prototype is made of">ต้นแบบประกอบด้วยอะไร</h2>
       <ul class="legend">
         <li><span class="k">1</span><div><b data-en="Screen">หน้าจอ</b><span data-en="Shows the destination and status">แสดงปลายทางและสถานะ</span></div></li>
-        <li><span class="k">2</span><div><b data-en="LiDAR">LiDAR</b><span data-en="Maps the ward and sees obstacles">ทำแผนที่และมองเห็นสิ่งกีดขวาง</span></div></li>
+        <li><span class="k">2</span><div><b data-en="LiDAR">LiDAR</b><span data-en="Maps the hospital and sees obstacles">ทำแผนที่และมองเห็นสิ่งกีดขวาง</span></div></li>
         <li><span class="k">3</span><div><b data-en="Camera">กล้อง</b><span data-en="Notices people, beds and wheelchairs">สังเกตคน เตียง และรถเข็น</span></div></li>
-        <li><span class="k">4</span><div><b data-en="Locked drawers">ลิ้นชักล็อก</b><span data-en="Opened only by the right person">เปิดได้เฉพาะผู้มีสิทธิ์</span></div></li>
-        <li><span class="k">5</span><div><b data-en="Raspberry Pi 5">Raspberry Pi 5</b><span data-en="Runs navigation on board">ประมวลผลการนำทางบนตัวหุ่น</span></div></li>
-        <li><span class="k">6</span><div><b data-en="Emergency stop">ปุ่มหยุดฉุกเฉิน</b><span data-en="Anyone can stop it at once">ทุกคนกดหยุดได้ทันที</span></div></li>
-        <li><span class="k">7</span><div><b data-en="Used hoverboard base">ฐานล้อจากฮอเวอร์บอร์ดมือสอง</b><span data-en="Motors, battery and motor board in one">ได้มอเตอร์ แบตเตอรี่ และบอร์ดควบคุมในชิ้นเดียว</span></div></li>
+        <li><span class="k">4</span><div><b data-en="Locked box + keypad">กล่องล็อกและแป้นกด</b><span data-en="Opened by PIN or QR only">เปิดได้ด้วย PIN หรือ QR เท่านั้น</span></div></li>
+        <li><span class="k">5</span><div><b data-en="Ice box">กล่องเย็น</b><span data-en="Drops in for cold items, with a temperature sensor">ใส่ได้เมื่อขนของแช่เย็น มีเซนเซอร์อุณหภูมิ</span></div></li>
+        <li><span class="k">6</span><div><b data-en="Raspberry Pi 5 + floor sensor">Raspberry Pi 5 และเซนเซอร์ชั้น</b><span data-en="Runs navigation and knows the floor, under the box">ประมวลผลการนำทางและรู้ว่าอยู่ชั้นใด อยู่ใต้กล่อง</span></div></li>
+        <li><span class="k">7</span><div><b data-en="Emergency stop">ปุ่มหยุดฉุกเฉิน</b><span data-en="Anyone can stop it at once">ทุกคนกดหยุดได้ทันที</span></div></li>
+        <li><span class="k">8</span><div><b data-en="Used hoverboard base">ฐานล้อจากฮอเวอร์บอร์ดมือสอง</b><span data-en="Motors, battery and motor board in one">ได้มอเตอร์ แบตเตอรี่ และบอร์ดควบคุมในชิ้นเดียว</span></div></li>
       </ul>
     </div>
   </div>
@@ -441,11 +547,13 @@ footer li{margin-bottom:4px}
         <tr><td data-en="Raspberry Pi 5 (8 GB) with cooler and SD card">Raspberry Pi 5 (8 GB) พร้อมพัดลมและการ์ด SD</td><td class="num">≈ ฿3,500</td><td data-en="Runs ROS 2 navigation on board">ประมวลผลการนำทาง ROS 2 บนตัวหุ่น</td></tr>
         <tr><td data-en="Entry-level 2D LiDAR">LiDAR 2 มิติ รุ่นเริ่มต้น</td><td class="num">≈ ฿3,000</td><td data-en="Mapping and obstacle detection">ทำแผนที่และมองเห็นสิ่งกีดขวาง</td></tr>
         <tr><td data-en="USB camera">กล้อง USB</td><td class="num">≈ ฿800</td><td data-en="Notices people, beds and wheelchairs">สังเกตคน เตียง และรถเข็น</td></tr>
-        <tr><td data-en="Body frame and 3 drawers">โครงตัวหุ่นและลิ้นชัก 3 ช่อง</td><td class="num">≈ ฿4,000</td><td data-en="Aluminium profile, acrylic sheet and 3D-printed parts">อะลูมิเนียมโปรไฟล์ แผ่นอะคริลิก และชิ้นส่วนพิมพ์ 3 มิติ</td></tr>
-        <tr><td data-en="3 electric locks and an ESP32 board">กลอนไฟฟ้า 3 ชุด และบอร์ด ESP32</td><td class="num">≈ ฿1,200</td><td data-en="Opens the drawers by PIN or QR">เปิดลิ้นชักด้วย PIN หรือ QR</td></tr>
+        <tr><td data-en="Lockable cargo box with lid and dividers">กล่องขนส่งพร้อมฝาล็อกและแผ่นกั้น</td><td class="num">≈ ฿4,000</td><td data-en="About 50 × 35 × 35 cm inside; aluminium profile, acrylic sheet and 3D-printed parts">ขนาดภายในประมาณ 50 × 35 × 35 cm ทำจากอะลูมิเนียมโปรไฟล์ แผ่นอะคริลิก และชิ้นส่วนพิมพ์ 3 มิติ</td></tr>
+        <tr><td data-en="Electric lid lock and ESP32 board">กลอนไฟฟ้าสำหรับฝา และบอร์ด ESP32</td><td class="num">≈ ฿600</td><td data-en="Opens the lid by PIN or QR">เปิดฝาด้วย PIN หรือ QR</td></tr>
+        <tr><td data-en="Ice box, ice packs and temperature sensor">กล่องเย็น เจลเย็น และเซนเซอร์อุณหภูมิ</td><td class="num">≈ ฿800</td><td data-en="Standard 20–25 litre ice box; the temperature is saved with each delivery">กล่องเย็นขนาดมาตรฐาน 20–25 ลิตร บันทึกอุณหภูมิกับการส่งแต่ละครั้ง</td></tr>
         <tr><td data-en="Used Android tablet">แท็บเล็ต Android มือสอง</td><td class="num">≈ ฿3,000</td><td data-en="On-robot screen and QR scanner">หน้าจอบนตัวหุ่นและหน้าสแกน QR</td></tr>
-        <tr><td data-en="Emergency stop, DC-DC converter, fuses and wiring">ปุ่มหยุดฉุกเฉิน ตัวแปลงไฟ ฟิวส์ และสายไฟ</td><td class="num">≈ ฿1,500</td><td data-en=""></td></tr>
-        <tr><td data-en="Contingency">เผื่อค่าใช้จ่ายที่ไม่คาดคิด</td><td class="num">≈ ฿4,000</td><td data-en="About 20%">ประมาณ 20%</td></tr>
+        <tr><td data-en="Emergency stop, DC-DC converter, fuses and wiring">ปุ่มหยุดฉุกเฉิน ตัวแปลงไฟ ฟิวส์ และสายไฟ</td><td class="num">≈ ฿1,500</td><td></td></tr>
+        <tr><td data-en="Pressure sensor and speaker">เซนเซอร์ความกดอากาศและลำโพง</td><td class="num">≈ ฿300</td><td data-en="Knows which floor it is on in the lift; asks people to press the lift button">รู้ว่าอยู่ชั้นใดขณะอยู่ในลิฟต์ และพูดขอให้คนช่วยกดลิฟต์</td></tr>
+        <tr><td data-en="Contingency">เผื่อค่าใช้จ่ายที่ไม่คาดคิด</td><td class="num">≈ ฿3,500</td><td data-en="About 20%">ประมาณ 20%</td></tr>
         <tr class="total"><td data-en="First prototype">ต้นแบบคันแรก</td><td class="num">≈ ฿24,000</td><td data-en="Under ฿25,000. Commercial hospital delivery robots usually cost many times more.">ไม่เกิน ฿25,000 · หุ่นยนต์ขนส่งในโรงพยาบาลเชิงพาณิชย์มักมีราคาสูงกว่าหลายเท่า</td></tr>
       </tbody>
     </table>
@@ -459,9 +567,9 @@ footer li{margin-bottom:4px}
     <span class="eyebrow" data-en="Safety first">ความปลอดภัยต้องมาก่อน</span>
     <h2 data-en="Designed to share corridors with patients">ออกแบบให้ใช้ทางเดินร่วมกับผู้ป่วยได้</h2>
     <div class="grid g3" style="margin-top:24px">
-      <div class="card"><h3 data-en="Slower than walking pace">ช้ากว่าคนเดิน</h3><p data-en="Speed is capped below walking pace, and it slows further near people, beds and wheelchairs.">จำกัดความเร็วให้ต่ำกว่าคนเดิน และชะลอลงอีกเมื่อใกล้คน เตียง หรือรถเข็น</p></div>
-      <div class="card"><h3 data-en="Stop at any time">หยุดได้ทุกเมื่อ</h3><p data-en="A large emergency stop button, and it waits rather than squeezes past when the corridor is busy.">มีปุ่มหยุดฉุกเฉินขนาดใหญ่ และเลือกรอแทนการแทรกผ่านเมื่อทางเดินแออัด</p></div>
-      <div class="card"><h3 data-en="Every handover recorded">บันทึกทุกการส่งมอบ</h3><p data-en="Drawers open only with the right PIN or QR. No camera images are stored, only the delivery log.">ลิ้นชักเปิดได้เฉพาะ PIN หรือ QR ที่ถูกต้อง ไม่เก็บภาพจากกล้อง เก็บเพียงบันทึกการส่งของ</p></div>
+      <div class="card"><h3 data-en="Slower than walking pace">ช้ากว่าคนเดิน</h3><p data-en="Speed is capped below walking pace, and it slows further near people, beds and wheelchairs, including in busy OPD waiting areas.">จำกัดความเร็วให้ต่ำกว่าคนเดิน และชะลอลงอีกเมื่อใกล้คน เตียง หรือรถเข็น รวมถึงบริเวณพักคอยของ OPD ที่มีคนมาก</p></div>
+      <div class="card"><h3 data-en="People go first">ให้คนไปก่อน</h3><p data-en="A large emergency stop button. It waits rather than squeezes past in busy corridors, and in the lift patients, beds and wheelchairs always go first.">มีปุ่มหยุดฉุกเฉินขนาดใหญ่ เลือกรอแทนการแทรกผ่านเมื่อทางเดินแออัด และในลิฟต์ ผู้ป่วย เตียง และรถเข็นได้ไปก่อนเสมอ</p></div>
+      <div class="card"><h3 data-en="Every handover recorded">บันทึกทุกการส่งมอบ</h3><p data-en="The lid opens only with the right PIN or QR. No camera images are stored, only the delivery log and, for cold items, the temperature.">ฝาเปิดได้เฉพาะ PIN หรือ QR ที่ถูกต้อง ไม่เก็บภาพจากกล้อง เก็บเพียงบันทึกการส่งของ และอุณหภูมิสำหรับของแช่เย็น</p></div>
     </div>
   </div>
 </section>
@@ -471,11 +579,11 @@ footer li{margin-bottom:4px}
   <div class="wrap">
     <span class="eyebrow" data-en="Prototype plan">แผนสร้างต้นแบบ</span>
     <h2 data-en="Four months, January to April 2027">4 เดือน มกราคม – เมษายน 2570</h2>
-    <p class="sub" data-en="Built by an ARIC intern team, with simulation, building and the ward study running in parallel.">สร้างโดยทีมนักศึกษาฝึกงานของ ARIC โดยทำงานจำลอง สร้างหุ่น และศึกษาหอผู้ป่วยไปพร้อมกัน</p>
+    <p class="sub" data-en="Built by an ARIC intern team, with simulation, building and the hospital study running in parallel.">สร้างโดยทีมนักศึกษาฝึกงานของ ARIC โดยทำงานจำลอง สร้างหุ่น และศึกษางานในโรงพยาบาลไปพร้อมกัน</p>
     <div class="tl">
-      <div class="ph"><div class="bar"></div><div class="when" data-en="Weeks 1–4">สัปดาห์ 1–4</div><h3 data-en="Study and simulate">ศึกษาและจำลอง</h3><ul><li data-en="Watch how deliveries work today">ศึกษาการรับ-ส่งของในปัจจุบัน</li><li data-en="Choose two routes">เลือก 2 เส้นทางแรก</li><li data-en="Routes working in the hospital simulation">ทดสอบเส้นทางในโรงพยาบาลจำลอง</li></ul></div>
-      <div class="ph"><div class="bar"></div><div class="when" data-en="Weeks 5–10">สัปดาห์ 5–10</div><h3 data-en="Build">สร้างหุ่น</h3><ul><li data-en="Build the hoverboard base">ประกอบฐานฮอเวอร์บอร์ด</li><li data-en="Add LiDAR, camera, Raspberry Pi">ติดตั้ง LiDAR กล้อง และ Raspberry Pi</li><li data-en="Locked drawers and the nurse app">ลิ้นชักล็อกและแอปสำหรับพยาบาล</li></ul></div>
-      <div class="ph"><div class="bar"></div><div class="when" data-en="Weeks 11–16">สัปดาห์ 11–16</div><h3 data-en="Corridor trials">ทดลองในทางเดินจริง</h3><ul><li data-en="Map a corridor, then a ward">ทำแผนที่ทางเดิน แล้วจึงหอผู้ป่วย</li><li data-en="Nurse station → room → back">จุดพยาบาล → ห้องผู้ป่วย → กลับ</li><li data-en="Safety checklist met">ผ่านรายการตรวจความปลอดภัย</li></ul></div>
+      <div class="ph"><div class="bar"></div><div class="when" data-en="Weeks 1–4">สัปดาห์ 1–4</div><h3 data-en="Study and simulate">ศึกษาและจำลอง</h3><ul><li data-en="Watch how deliveries work on a ward and in OPD">ศึกษาการรับ-ส่งของในหอผู้ป่วยและ OPD</li><li data-en="Choose one IPD and one OPD route">เลือกเส้นทาง IPD 1 เส้น และ OPD 1 เส้น</li><li data-en="Routes working in the hospital simulation">ทดสอบเส้นทางในโรงพยาบาลจำลอง</li></ul></div>
+      <div class="ph"><div class="bar"></div><div class="when" data-en="Weeks 5–10">สัปดาห์ 5–10</div><h3 data-en="Build">สร้างหุ่น</h3><ul><li data-en="Build the hoverboard base">ประกอบฐานฮอเวอร์บอร์ด</li><li data-en="Add LiDAR, camera, Raspberry Pi">ติดตั้ง LiDAR กล้อง และ Raspberry Pi</li><li data-en="Locked box, ice box sensor and the request app">กล่องล็อก เซนเซอร์กล่องเย็น และแอปสั่งงาน</li></ul></div>
+      <div class="ph"><div class="bar"></div><div class="when" data-en="Weeks 11–16">สัปดาห์ 11–16</div><h3 data-en="Corridor trials">ทดลองในทางเดินจริง</h3><ul><li data-en="Map a corridor, then a ward and an OPD area">ทำแผนที่ทางเดิน แล้วจึงหอผู้ป่วยและพื้นที่ OPD</li><li data-en="Pharmacy → ward, and OPD → lab with the ice box">ห้องยา → หอผู้ป่วย และ OPD → แล็บ ด้วยกล่องเย็น</li><li data-en="One lift ride between two floors">ขึ้นลิฟต์ข้าม 2 ชั้น</li><li data-en="Safety checklist met">ผ่านรายการตรวจความปลอดภัย</li></ul></div>
       <div class="ph"><div class="bar"></div><div class="when" data-en="23 April 2027">23 เมษายน 2570</div><h3 data-en="Launch day">Launch Day</h3><ul><li data-en="Live delivery demo">สาธิตการส่งของจริง</li><li data-en="Results from the trials">นำเสนอผลการทดลอง</li></ul></div>
     </div>
   </div>
@@ -487,13 +595,14 @@ footer li{margin-bottom:4px}
     <div class="done">
       <div>
         <span class="eyebrow" style="color:var(--gold)" data-en="What success looks like">เป้าหมายความสำเร็จ</span>
-        <h2 data-en="A locked box, from the nurse station to the room and back">กล่องล็อกเดินทางจากจุดพยาบาล<span class="nw">ถึงห้องผู้ป่วยและกลับมา</span></h2>
-        <p data-en="On a real corridor, opened only by the receiver, every delivery logged, and the safety checklist met.">บนทางเดินจริง เปิดได้เฉพาะผู้รับ ทุกการส่งมอบถูกบันทึก และผ่านรายการตรวจความปลอดภัย</p>
+        <h2 data-en="A locked box that reaches the right person, on a ward and in OPD">กล่องล็อกถึงมือผู้รับที่ถูกต้อง<span class="nw">ทั้งในหอผู้ป่วยและ OPD</span></h2>
+        <p data-en="On real corridors, opened only by the receiver, every delivery logged, cold items kept cold, and the safety checklist met.">บนทางเดินจริง เปิดได้เฉพาะผู้รับ ทุกการส่งมอบถูกบันทึก ของแช่เย็นยังเย็นเมื่อถึงปลายทาง และผ่านรายการตรวจความปลอดภัย</p>
       </div>
       <div class="metrics">
-        <div class="metric"><b data-en="Deliveries completed">จำนวนการส่งที่สำเร็จ</b><span data-en="Per day, and the share completed without help">ต่อวัน และสัดส่วนที่ทำได้เองโดยไม่ต้องช่วย</span></div>
-        <div class="metric"><b data-en="Time per delivery">เวลาต่อการส่ง</b><span data-en="From request to receipt">ตั้งแต่สั่งจนถึงมือผู้รับ</span></div>
-        <div class="metric"><b data-en="Walking time saved">เวลาเดินที่ประหยัดได้</b><span data-en="Nurse time returned to patient care">เวลาของพยาบาลที่ได้คืนมาดูแลผู้ป่วย</span></div>
+        <div class="metric"><b data-en="Deliveries completed">จำนวนการส่งที่สำเร็จ</b><span data-en="Per day, IPD and OPD, and the share completed without help">ต่อวัน แยก IPD และ OPD และสัดส่วนที่ทำได้เองโดยไม่ต้องช่วย</span></div>
+        <div class="metric"><b data-en="Time per delivery">เวลาต่อการส่ง</b><span data-en="From request to receipt, including lift rides">ตั้งแต่สั่งจนถึงมือผู้รับ รวมการขึ้นลิฟต์</span></div>
+        <div class="metric"><b data-en="Cold chain kept">ความเย็นคงที่ตลอดทาง</b><span data-en="Temperature in range on every cold delivery">อุณหภูมิอยู่ในเกณฑ์ทุกครั้งที่ส่งของแช่เย็น</span></div>
+        <div class="metric"><b data-en="Walking time saved">เวลาเดินที่ประหยัดได้</b><span data-en="Staff time returned to patient care">เวลาของบุคลากรที่ได้คืนมาดูแลผู้ป่วย</span></div>
       </div>
     </div>
   </div>
@@ -507,18 +616,18 @@ footer li{margin-bottom:4px}
         <span class="eyebrow" data-en="The team">ทีม</span>
         <h2 data-en="Four roles">4 บทบาท</h2>
         <div class="grid" style="margin-top:20px">
-          <div class="card role"><b data-en="Robot build and electronics">สร้างหุ่นและอิเล็กทรอนิกส์</b><p data-en="Hoverboard base, power, locked drawers">ฐานฮอเวอร์บอร์ด ระบบไฟ ลิ้นชักล็อก</p></div>
-          <div class="card role"><b data-en="Navigation">การนำทาง</b><p data-en="Mapping, routes, safe driving around people">ทำแผนที่ เส้นทาง และการวิ่งอย่างปลอดภัยรอบคน</p></div>
-          <div class="card role"><b data-en="Logistics app">แอปจัดการการขนส่ง</b><p data-en="Requests, tracking, PIN/QR receipt, delivery log">สั่งงาน ติดตาม รับของด้วย PIN/QR และบันทึกการส่ง</p></div>
-          <div class="card role"><b data-en="Ward study and safety">ศึกษาหอผู้ป่วยและความปลอดภัย</b><p data-en="How deliveries work today, safety checklist, ward agreement">การรับ-ส่งของในปัจจุบัน รายการตรวจความปลอดภัย และข้อตกลงกับหอผู้ป่วย</p></div>
+          <div class="card role"><b data-en="Robot build and electronics">สร้างหุ่นและอิเล็กทรอนิกส์</b><p data-en="Hoverboard base, power, locked box, ice box sensor">ฐานฮอเวอร์บอร์ด ระบบไฟ กล่องล็อก และเซนเซอร์กล่องเย็น</p></div>
+          <div class="card role"><b data-en="Navigation">การนำทาง</b><p data-en="Maps for each floor, routes, lift rides, safe driving around people">แผนที่ทุกชั้น เส้นทาง การขึ้นลิฟต์ และการวิ่งอย่างปลอดภัยรอบคน</p></div>
+          <div class="card role"><b data-en="Logistics app">แอปจัดการการขนส่ง</b><p data-en="Requests, tracking, PIN/QR receipt, delivery and temperature log">สั่งงาน ติดตาม รับของด้วย PIN/QR และบันทึกการส่งและอุณหภูมิ</p></div>
+          <div class="card role"><b data-en="Hospital study and safety">ศึกษางานในโรงพยาบาลและความปลอดภัย</b><p data-en="How deliveries work today on wards and in OPD, safety checklist, agreements with each area">การรับ-ส่งของในปัจจุบันทั้งหอผู้ป่วยและ OPD รายการตรวจความปลอดภัย และข้อตกลงกับแต่ละพื้นที่</p></div>
         </div>
       </div>
       <div>
         <span class="eyebrow" data-en="What comes next">ก้าวต่อไป</span>
-        <h2 data-en="From one robot to a ward service">จากหุ่นหนึ่งตัว <span class="nw">สู่บริการของทั้งหอผู้ป่วย</span></h2>
+        <h2 data-en="From one robot to a hospital service">จากหุ่นหนึ่งตัว <span class="nw">สู่บริการของทั้งโรงพยาบาล</span></h2>
         <div class="grid" style="margin-top:20px">
-          <div class="card"><h3 data-en="Several robots, doors and lifts">หลายตัว ประตู และลิฟต์</h3><p data-en="Open-RMF coordinates a fleet across floors.">ใช้ Open-RMF ประสานหุ่นหลายตัวข้ามชั้น</p></div>
-          <div class="card"><h3 data-en="Pilot at MFU Medical Center">นำร่องที่ศูนย์การแพทย์ มฟล.</h3><p data-en="A supervised pilot on one ward, measured against today's workload.">ทดลองใช้บนหอผู้ป่วยหนึ่งหอภายใต้การดูแล และวัดผลเทียบกับภาระงานปัจจุบัน</p></div>
+          <div class="card"><h3 data-en="Calls the lift by itself, more robots">เรียกลิฟต์ได้เอง และเพิ่มจำนวนหุ่น</h3><p data-en="A lift-interface box, then Open-RMF to coordinate a fleet across floors and buildings.">ติดตั้งกล่องเชื่อมต่อลิฟต์ แล้วใช้ Open-RMF ประสานหุ่นหลายตัวข้ามชั้นและข้ามอาคาร</p></div>
+          <div class="card"><h3 data-en="Pilot at MFU Medical Center">นำร่องที่ศูนย์การแพทย์ มฟล.</h3><p data-en="A supervised pilot on one ward and one OPD clinic, measured against today's workload.">ทดลองใช้ในหอผู้ป่วยหนึ่งหอและห้องตรวจ OPD หนึ่งแห่งภายใต้การดูแล และวัดผลเทียบกับภาระงานปัจจุบัน</p></div>
           <div class="card"><h3 data-en="Part of ARIC's care robotics">ส่วนหนึ่งของหุ่นยนต์เพื่อการดูแลของ ARIC</h3><p data-en="Alongside CareSight (fall detection and coaching) and the Open Duck Mini companion robot.">ทำงานร่วมกับ CareSight (ตรวจจับการล้มและโค้ชออกกำลังกาย) และหุ่นยนต์เพื่อน Open Duck Mini</p></div>
         </div>
       </div>
@@ -576,6 +685,8 @@ footer li{margin-bottom:4px}
 
 
 
+
+
 <!--3D-->
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
@@ -596,118 +707,143 @@ footer li{margin-bottom:4px}
 
   var scene = new THREE.Scene();
   var cam = new THREE.PerspectiveCamera(36, 1, 0.1, 50);
-  cam.position.set(0.9, 1.55, 3.7);
+  cam.position.set(0.9, 2.25, 3.5);
   var controls = new THREE.OrbitControls(cam, renderer.domElement);
-  controls.target.set(0, 0.55, -0.35); controls.enableDamping = true; controls.enableZoom = false; controls.enablePan = false;
+  controls.target.set(0, 0.5, -0.3); controls.enableDamping = true; controls.enableZoom = false; controls.enablePan = false;
   controls.minPolarAngle = 0.6; controls.maxPolarAngle = 1.45; controls.minAzimuthAngle = -1.0; controls.maxAzimuthAngle = 1.0;
   renderer.domElement.style.touchAction = 'pan-y';
 
   scene.add(new THREE.HemisphereLight(0xffffff, 0xdfe4ea, 0.8));
   var sun = new THREE.DirectionalLight(0xffffff, 0.7); sun.position.set(2.5, 5, 3.5); sun.castShadow = true;
   sun.shadow.mapSize.set(1024, 1024);
-  sun.shadow.camera.left = -5; sun.shadow.camera.right = 5; sun.shadow.camera.top = 3; sun.shadow.camera.bottom = -3;
+  sun.shadow.camera.left = -6; sun.shadow.camera.right = 6; sun.shadow.camera.top = 3; sun.shadow.camera.bottom = -3;
   scene.add(sun);
 
   function mat(c, o){ o = o || {}; o.color = c; return new THREE.MeshStandardMaterial(Object.assign({roughness:.55, metalness:.05}, o)); }
   function mesh(g, m, x, y, z, parent){ var me = new THREE.Mesh(g, m); me.position.set(x||0, y||0, z||0); me.castShadow = true; me.receiveShadow = true; (parent||scene).add(me); return me; }
+  function B(w, h, d){ return new THREE.BoxGeometry(w, h, d); }
   function textTex(w, h, bg, fg){
     var c = document.createElement('canvas'); c.width = w; c.height = h; var g = c.getContext('2d');
     var t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = 4;
     t.draw = function(ls){ g.fillStyle = bg; g.fillRect(0,0,w,h); g.textAlign = 'center'; g.textBaseline = 'middle';
-      ls.forEach(function(l){ g.font = l.f; g.fillStyle = l.c || fg; g.fillText(l.t, w/2, l.y); }); t.needsUpdate = true; };
+      ls.forEach(function(l){ g.font = l.f; g.fillStyle = l.c || fg; g.fillText(l.t, w/2, l.y, w - 16); }); t.needsUpdate = true; };
     return t;
   }
 
-  // ---- ward corridor: floor, back wall, doors with name plates
-  var floor = mesh(new THREE.PlaneGeometry(10, 5), mat(0xf1f3f6, {roughness:.9}), 0, 0, 0); floor.rotation.x = -Math.PI/2; floor.castShadow = false;
-  for (var i = -4.5; i <= 4.5; i += 0.6){ var d = mesh(new THREE.PlaneGeometry(0.3, 0.035), mat(0xd3d9e1), i, 0.002, 0.15); d.rotation.x = -Math.PI/2; d.castShadow = false; }
-  mesh(new THREE.BoxGeometry(10, 1.6, 0.08), mat(0xffffff, {roughness:.95}), 0, 0.8, -1.25);
-  mesh(new THREE.BoxGeometry(10, 0.12, 0.1), mat(0xe3e6eb), 0, 0.06, -1.2);
-  var rooms = [{x:-3.0,c:0xC8102E,th:'ห้องยา',en:'PHARMACY'},{x:-1.0,c:0x9aa6b4,th:'ห้อง 10',en:'ROOM 10'},{x:1.0,c:0x9aa6b4,th:'ห้อง 11',en:'ROOM 11'},{x:3.0,c:0x0f7c7a,th:'ห้อง 12',en:'ROOM 12'}];
+  // ---- hospital corridor: floor, wall, doors, and a lift
+  var floor = mesh(new THREE.PlaneGeometry(12, 5), mat(0xf1f3f6, {roughness:.9}), 0, 0, 0); floor.rotation.x = -Math.PI/2; floor.castShadow = false;
+  for (var i = -5.5; i <= 5.5; i += 0.6){ var d = mesh(new THREE.PlaneGeometry(0.3, 0.035), mat(0xd3d9e1), i, 0.002, 0.15); d.rotation.x = -Math.PI/2; d.castShadow = false; }
+  mesh(B(12, 1.6, 0.08), mat(0xffffff, {roughness:.95}), 0, 0.8, -1.25);
+  mesh(B(12, 0.12, 0.1), mat(0xe3e6eb), 0, 0.06, -1.2);
+  var rooms = [{x:-3.0,c:0xC8102E,th:'ห้องตรวจ OPD',en:'OPD CLINIC'},{x:-1.0,c:0x9aa6b4,th:'ห้องยา',en:'PHARMACY'},{x:1.0,lift:true,th:'ลิฟต์',en:'LIFT'},{x:3.0,c:0x0f7c7a,th:'ห้องแล็บ',en:'LAB'}];
   var plates = [];
   rooms.forEach(function(r){
-    mesh(new THREE.BoxGeometry(0.86, 1.14, 0.04), mat(0xf7f8fa), r.x, 0.57, -1.2);
-    mesh(new THREE.BoxGeometry(0.06, 1.18, 0.07), mat(r.c), r.x-0.45, 0.59, -1.19);
-    mesh(new THREE.BoxGeometry(0.06, 1.18, 0.07), mat(r.c), r.x+0.45, 0.59, -1.19);
-    mesh(new THREE.BoxGeometry(0.96, 0.06, 0.07), mat(r.c), r.x, 1.18, -1.19);
-    mesh(new THREE.BoxGeometry(0.04, 0.16, 0.04), mat(0x9aa6b4), r.x+0.3, 0.55, -1.16);
-    var t = textTex(256, 80, '#ffffff', '#16202c');
-    var pl = mesh(new THREE.PlaneGeometry(0.62, 0.19), new THREE.MeshBasicMaterial({map:t}), r.x, 1.36, -1.2); pl.castShadow = false;
+    if (r.lift) {
+      var steel = mat(0xc9d0d8, {metalness:.6, roughness:.3});
+      mesh(B(0.96, 1.22, 0.03), mat(0x6b7787), r.x, 0.6, -1.215);
+      mesh(B(0.42, 1.14, 0.04), steel, r.x-0.215, 0.57, -1.2);
+      mesh(B(0.42, 1.14, 0.04), steel, r.x+0.215, 0.57, -1.2);
+      mesh(B(0.012, 1.14, 0.045), mat(0x6b7787), r.x, 0.57, -1.198);
+      mesh(B(0.08, 0.16, 0.03), mat(0x16202c), r.x+0.6, 0.6, -1.2);
+      mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.02, 16), mat(0xE4B04A, {emissive:0xE4B04A, emissiveIntensity:.5}), r.x+0.6, 0.64, -1.18).rotation.x = Math.PI/2;
+      mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.02, 16), mat(0x9aa6b4), r.x+0.6, 0.56, -1.18).rotation.x = Math.PI/2;
+    } else {
+      mesh(B(0.86, 1.14, 0.04), mat(0xf7f8fa), r.x, 0.57, -1.2);
+      mesh(B(0.06, 1.18, 0.07), mat(r.c), r.x-0.45, 0.59, -1.19);
+      mesh(B(0.06, 1.18, 0.07), mat(r.c), r.x+0.45, 0.59, -1.19);
+      mesh(B(0.96, 0.06, 0.07), mat(r.c), r.x, 1.18, -1.19);
+      mesh(B(0.04, 0.16, 0.04), mat(0x9aa6b4), r.x+0.3, 0.55, -1.16);
+    }
+    var t = textTex(320, 80, r.lift ? '#16202c' : '#ffffff', r.lift ? '#ffffff' : '#16202c');
+    var pl = mesh(new THREE.PlaneGeometry(0.72, 0.18), new THREE.MeshBasicMaterial({map:t}), r.x, 1.36, -1.2); pl.castShadow = false;
     plates.push({t:t, r:r});
   });
 
   // ---- robot (front = +x)
   var robot = new THREE.Group(); scene.add(robot);
-  var white = mat(0xffffff, {roughness:.35}), dark = mat(0x16202c, {roughness:.5}), grey = mat(0x9aa6b4);
-  mesh(new THREE.BoxGeometry(0.66, 0.11, 0.5), dark, 0, 0.13, 0, robot);
+  var white = mat(0xeef2f6, {roughness:.35}), dark = mat(0x16202c, {roughness:.5}), grey = mat(0x9aa6b4);
+  mesh(B(0.66, 0.11, 0.5), dark, 0, 0.13, 0, robot);
   var wheels = [];
   [-1, 1].forEach(function(s){
     var w = new THREE.Group(); w.position.set(0, 0.1, s*0.28); w.rotation.x = Math.PI/2; robot.add(w);
     mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.06, 28), mat(0x2b3644, {roughness:.8}), 0, 0, 0, w);
-    mesh(new THREE.BoxGeometry(0.12, 0.066, 0.025), grey, 0, 0, 0, w);
+    mesh(B(0.12, 0.066, 0.025), grey, 0, 0, 0, w);
     wheels.push(w);
   });
   mesh(new THREE.SphereGeometry(0.035, 12, 12), dark, 0.27, 0.035, 0, robot);
   mesh(new THREE.SphereGeometry(0.035, 12, 12), dark, -0.27, 0.035, 0, robot);
-  mesh(new THREE.BoxGeometry(0.58, 0.62, 0.44), white, 0, 0.5, 0, robot);
-  mesh(new THREE.BoxGeometry(0.56, 0.02, 0.42), mat(0x0f7c7a, {emissive:0x0f7c7a, emissiveIntensity:.15}), 0, 0.82, 0, robot);
-  var drawers = [], C_DRAWER = new THREE.Color(0xf5f6f8), C_OPEN = new THREE.Color(0x2bb3a8);
+  // lower body (electronics) and the open-top cargo box
+  mesh(B(0.58, 0.26, 0.44), white, 0, 0.32, 0, robot);
+  var T = 0.02, H = 0.36, Y0 = 0.45, yc = Y0 + H/2;
+  mesh(B(T, H, 0.44), white, 0.29 - T/2, yc, 0, robot);
+  mesh(B(T, H, 0.44), white, -0.29 + T/2, yc, 0, robot);
+  mesh(B(0.58, H, T), white, 0, yc, 0.22 - T/2, robot);
+  mesh(B(0.58, H, T), white, 0, yc, -0.22 + T/2, robot);
+  mesh(B(0.54, 0.005, 0.4), mat(0x3d4a5a), 0, Y0 + 0.003, 0, robot);
+  mesh(B(0.59, 0.035, 0.45), mat(0x0f7c7a), 0, Y0 - 0.01, 0, robot);
+  // ice box inside
+  mesh(B(0.42, 0.22, 0.32), mat(0x2f7fd1, {roughness:.45}), 0.01, Y0 + 0.115, 0, robot);
+  mesh(B(0.44, 0.035, 0.34), mat(0x2f7fd1, {roughness:.4}), 0.01, Y0 + 0.24, 0, robot);
+  mesh(B(0.3, 0.004, 0.22), mat(0xffffff), 0.01, Y0 + 0.259, 0, robot);
+  mesh(B(0.14, 0.02, 0.03), dark, 0.01, Y0 + 0.27, 0, robot);
+  // keypads on both long sides
   [-1, 1].forEach(function(s){
-    for (var k = 0; k < 3; k++){
-      var g = new THREE.Group(); g.position.set(0, 0.68 - k*0.185, s*0.225); robot.add(g);
-      var fm = mat(0xf5f6f8, {roughness:.4});
-      mesh(new THREE.BoxGeometry(0.5, 0.16, 0.025), fm, 0, 0, 0, g);
-      mesh(new THREE.BoxGeometry(0.16, 0.025, 0.02), dark, -0.03, 0, s*0.018, g);
-      mesh(new THREE.BoxGeometry(0.03, 0.04, 0.02), mat(0xC8102E, {emissive:0xC8102E, emissiveIntensity:.4}), 0.19, 0, s*0.018, g);
-      if (k === 0) { // the drawer tray that slides out
-        var tray = mesh(new THREE.BoxGeometry(0.46, 0.1, 0.3), mat(0xdfe5ec), 0, -0.01, -s*0.15, g);
-        mesh(new THREE.BoxGeometry(0.14, 0.07, 0.1), mat(0xffffff), 0.05, 0.06, s*0.03, tray);
-        mesh(new THREE.BoxGeometry(0.08, 0.016, 0.004), mat(0xC8102E), 0.05, 0.06, s*0.081, tray);
-        mesh(new THREE.BoxGeometry(0.016, 0.05, 0.004), mat(0xC8102E), 0.05, 0.06, s*0.081, tray);
-      }
-      drawers.push({g:g, s:s, k:k, fm:fm});
-    }
+    mesh(B(0.1, 0.13, 0.012), dark, 0.16, 0.64, s*0.226, robot);
+    mesh(B(0.07, 0.035, 0.004), mat(0x0f7c7a, {emissive:0x0f7c7a, emissiveIntensity:.4}), 0.16, 0.675, s*0.233, robot);
   });
-  mesh(new THREE.BoxGeometry(0.04, 0.08, 0.12), dark, 0.31, 0.7, 0, robot);
-  mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.02, 16), mat(0x0f7c7a, {emissive:0x0f7c7a, emissiveIntensity:.5}), 0.335, 0.7, 0, robot).rotation.z = Math.PI/2;
-  mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.05, 24), dark, 0.16, 0.86, 0, robot);
-  var lidarTop = mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.05, 24), mat(0x3d4a5a), 0.16, 0.91, 0, robot);
-  mesh(new THREE.BoxGeometry(0.02, 0.02, 0.06), mat(0xC8102E, {emissive:0xC8102E}), 0.05, 0, 0, lidarTop);
-  var scanM = new THREE.MeshBasicMaterial({color:0xC8102E, transparent:true, opacity:.09, side:THREE.DoubleSide, depthWrite:false});
-  var scan = new THREE.Mesh(new THREE.RingGeometry(0.1, 0.9, 64, 1, -Math.PI*0.45, Math.PI*0.9), scanM);
-  scan.rotation.x = -Math.PI/2; scan.position.set(0.16, 0.03, 0); robot.add(scan);
-  mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.02, 20), mat(0xE4B04A), -0.2, 0.82, 0.12, robot);
-  mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.04, 20), mat(0xC8102E), -0.2, 0.845, 0.12, robot);
-  mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.22, 12), grey, -0.16, 0.92, 0, robot);
-  mesh(new THREE.BoxGeometry(0.34, 0.21, 0.03), dark, -0.16, 1.1, 0, robot);
+  // lid on a hinge at the back edge
+  var lid = new THREE.Group(); lid.position.set(-0.29, Y0 + H, 0); robot.add(lid);
+  mesh(B(0.6, 0.03, 0.46), mat(0x0f7c7a, {roughness:.35}), 0.3, 0.015, 0, lid);
+  mesh(B(0.5, 0.004, 0.36), mat(0x138f8c), 0.3, 0.032, 0, lid);
+  mesh(B(0.5, 0.004, 0.36), mat(0xdfe5ec), 0.3, -0.002, 0, lid);
+  var ledM = mat(0xC8102E, {emissive:0xC8102E, emissiveIntensity:.6});
+  mesh(B(0.02, 0.02, 0.1), ledM, 0.59, 0.02, 0, lid);
+  var C_LOCK = new THREE.Color(0xC8102E), C_OPEN = new THREE.Color(0x2bb3a8);
+  // camera, LiDAR (front, low), e-stop (back)
+  mesh(B(0.03, 0.07, 0.12), dark, 0.305, 0.66, 0, robot);
+  mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.02, 16), mat(0x0f7c7a, {emissive:0x0f7c7a, emissiveIntensity:.5}), 0.325, 0.66, 0, robot).rotation.z = Math.PI/2;
+  mesh(B(0.08, 0.03, 0.14), dark, 0.32, 0.215, 0, robot);
+  mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.04, 24), dark, 0.34, 0.25, 0, robot);
+  var lidarTop = mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.04, 24), mat(0x3d4a5a), 0.34, 0.29, 0, robot);
+  mesh(B(0.02, 0.016, 0.05), mat(0xC8102E, {emissive:0xC8102E}), 0.04, 0, 0, lidarTop);
+  var scan = new THREE.Mesh(new THREE.RingGeometry(0.1, 0.9, 64, 1, -Math.PI*0.45, Math.PI*0.9),
+    new THREE.MeshBasicMaterial({color:0xC8102E, transparent:true, opacity:.09, side:THREE.DoubleSide, depthWrite:false}));
+  scan.rotation.x = -Math.PI/2; scan.position.set(0.34, 0.03, 0); robot.add(scan);
+  mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.02, 20), mat(0xE4B04A), -0.3, 0.66, 0.1, robot).rotation.z = Math.PI/2;
+  mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.04, 20), mat(0xC8102E), -0.315, 0.66, 0.1, robot).rotation.z = Math.PI/2;
+  // mast + double-sided screen behind the box
+  mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.86, 12), grey, -0.36, 0.6, -0.12, robot);
+  mesh(B(0.05, 0.04, 0.05), grey, -0.33, 0.2, -0.12, robot);
+  mesh(B(0.34, 0.21, 0.03), dark, -0.36, 1.1, -0.12, robot);
   var scrTex = textTex(320, 196, '#0f7c7a', '#ffffff');
   var scrM = new THREE.MeshBasicMaterial({map:scrTex});
-  [-1, 1].forEach(function(s){ var p = mesh(new THREE.PlaneGeometry(0.31, 0.185), scrM, -0.16, 1.1, s*0.017, robot); p.castShadow = false; if (s < 0) p.rotation.y = Math.PI; });
+  [-1, 1].forEach(function(s){ var p = mesh(new THREE.PlaneGeometry(0.31, 0.185), scrM, -0.36, 1.1, -0.12 + s*0.017, robot); p.castShadow = false; if (s < 0) p.rotation.y = Math.PI; });
 
-  var STR = {th:{to:'ไปส่ง ห้อง 12', back:'กลับ ห้องยา', open:'ใส่ PIN', go:'กำลังไปส่ง', ret:'กำลังกลับ', f:'"Noto Sans Thai","Noto Sans",sans-serif'},
-             en:{to:'TO ROOM 12', back:'TO PHARMACY', open:'ENTER PIN', go:'on the way', ret:'returning', f:'"Noto Sans",sans-serif'}};
+  var STR = {th:{to:'ไปส่ง ห้องแล็บ', back:'กลับ OPD', open:'ใส่ PIN', go:'กำลังไปส่ง', ret:'กำลังกลับ', f:'"Noto Sans Thai","Noto Sans",sans-serif'},
+             en:{to:'TO LAB', back:'TO OPD', open:'ENTER PIN', go:'on the way', ret:'returning', f:'"Noto Sans",sans-serif'}};
   var lang = document.documentElement.lang === 'en' ? 'en' : 'th', mode = '';
   function screen(m){ mode = m; var S = STR[lang];
     var big = m === 'to' ? S.to : m === 'back' ? S.back : S.open, small = m === 'to' ? S.go : m === 'back' ? S.ret : '● ● ● ●';
     scrTex.draw([{t:big, f:'700 40px '+S.f, y:82}, {t:small, f:'500 28px '+S.f, y:136, c:'#cfeeed'}]); }
-  function plateText(){ plates.forEach(function(p){ p.t.draw([{t:lang==='en'?p.r.en:p.r.th, f:(lang==='en'?'700 36px "Noto Sans",sans-serif':'700 44px "Noto Sans Thai","Noto Sans",sans-serif'), y:40}]); }); }
+  function plateText(){ plates.forEach(function(p){ p.t.draw([{t:lang==='en'?p.r.en:p.r.th, f:(lang==='en'?'700 36px "Noto Sans",sans-serif':'700 40px "Noto Sans Thai","Noto Sans",sans-serif'), y:40}]); }); }
   window.wardLang = function(l){ lang = l; plateText(); screen(mode || 'to'); };
   plateText(); screen('to');
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ plateText(); screen(mode); });
 
-  // ---- motion: pharmacy -> room 12, drawer opens, turn, back to pharmacy, drawer opens, turn; loop
-  var A = -3.0, B = 3.0, Z = 0.2, T = [6, 0.8, 2.6, 1.2, 6, 0.8, 2.6, 1.2];
-  var cycle = T.reduce(function(a,b){return a+b;}, 0);
+  // ---- motion: OPD -> lab, lid opens, turn, back to OPD, lid opens, turn; loop
+  var A = -3.0, Bx = 3.0, Z = 0.2, TT = [6, 0.8, 2.8, 1.2, 6, 0.8, 2.8, 1.2];
+  var cycle = TT.reduce(function(a,b){return a+b;}, 0);
   function ease(x){ return x < .5 ? 2*x*x : 1 - Math.pow(-2*x+2, 2)/2; }
+  function hold(u){ return Math.min(1, Math.sin(u*Math.PI) * 1.6); }
   function pose(t){
-    var i = 0; t = t % cycle; while (t > T[i]) { t -= T[i]; i++; } var u = t / T[i];
-    if (i === 0) return {x:A+(B-A)*ease(u), r:0, open:0, m:'to'};
-    if (i === 1) return {x:B, r:0, open:0, m:'open'};
-    if (i === 2) return {x:B, r:0, open:Math.sin(u*Math.PI), m:'open'};
-    if (i === 3) return {x:B, r:Math.PI*ease(u), open:0, m:'back'};
-    if (i === 4) return {x:B+(A-B)*ease(u), r:Math.PI, open:0, m:'back'};
+    var i = 0; t = t % cycle; while (t > TT[i]) { t -= TT[i]; i++; } var u = t / TT[i];
+    if (i === 0) return {x:A+(Bx-A)*ease(u), r:0, open:0, m:'to'};
+    if (i === 1) return {x:Bx, r:0, open:0, m:'open'};
+    if (i === 2) return {x:Bx, r:0, open:hold(u), m:'open'};
+    if (i === 3) return {x:Bx, r:Math.PI*ease(u), open:0, m:'back'};
+    if (i === 4) return {x:Bx+(A-Bx)*ease(u), r:Math.PI, open:0, m:'back'};
     if (i === 5) return {x:A, r:Math.PI, open:0, m:'open'};
-    if (i === 6) return {x:A, r:Math.PI, open:Math.sin(u*Math.PI), m:'open'};
+    if (i === 6) return {x:A, r:Math.PI, open:hold(u), m:'open'};
     return {x:A, r:Math.PI+Math.PI*ease(u), open:0, m:'to'};
   }
 
@@ -725,16 +861,12 @@ footer li{margin-bottom:4px}
     if (!reduce) t0 += dt;
     var P = pose(t0);
     robot.position.set(P.x, 0, Z); robot.rotation.y = P.r;
-    var follow = P.x * 0.85 - controls.target.x; controls.target.x += follow * Math.min(1, dt * 3); cam.position.x += follow * Math.min(1, dt * 3);
+    var follow = P.x * 0.85 - controls.target.x, k = Math.min(1, dt * 3);
+    controls.target.x += follow * k; cam.position.x += follow * k;
     if (lastX !== null) { var fwd = (P.x - lastX) * (Math.cos(P.r) >= 0 ? 1 : -1); wheels.forEach(function(w){ w.rotation.y -= fwd / 0.1; }); }
     lastX = P.x;
-    // the top drawer on the wall side (world -z) slides out toward the door
-    drawers.forEach(function(d){
-      var wallSide = Math.cos(P.r) >= 0 ? d.s > 0 : d.s < 0; // side facing the viewer
-      var o = (d.k === 0 && wallSide) ? P.open * 0.27 : 0;
-      d.g.position.z = d.s * (0.225 + o);
-      d.fm.color.copy(C_DRAWER).lerp(C_OPEN, (d.k === 0 && wallSide) ? P.open : 0);
-    });
+    lid.rotation.z = P.open * 1.15;
+    ledM.color.copy(C_LOCK).lerp(C_OPEN, P.open); ledM.emissive.copy(ledM.color);
     if (P.m !== mode) screen(P.m);
     lidarTop.rotation.y += dt * 9;
     controls.update(); renderer.render(scene, cam);
