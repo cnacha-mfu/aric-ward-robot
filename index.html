@@ -183,11 +183,11 @@ footer li{margin-bottom:4px}
     <div>
       <span class="eyebrow" data-en="ARIC · Concept prototype">ARIC · แนวคิดต้นแบบ</span>
       <h1 data-en="Hospital Logistics Robot<small>Deliveries for inpatient wards and outpatient clinics</small>">หุ่นยนต์ขนส่ง<br>ในโรงพยาบาล<small>Hospital Logistics Robot</small></h1>
-      <p class="lead" data-en="One robot for the whole hospital: it carries medicine, supplies, specimens, documents and cold items between the pharmacy, the lab, the store, inpatient wards (IPD) and outpatient clinics (OPD), on any floor by lift, so staff walk less and spend more time with patients.">หุ่นยนต์ตัวเดียวสำหรับทั้งโรงพยาบาล ขนยา เวชภัณฑ์ สิ่งส่งตรวจ เอกสาร และของที่ต้องแช่เย็น ระหว่างห้องยา ห้องแล็บ คลังพัสดุ หอผู้ป่วยใน (IPD) และแผนกผู้ป่วยนอก (OPD) ข้ามชั้นด้วยลิฟต์ได้ เพื่อให้บุคลากรเดินน้อยลง และมีเวลาดูแลผู้ป่วยมากขึ้น</p>
+      <p class="lead" data-en="One robot for the whole hospital: it carries medicine, supplies, specimens, documents and cold items between the pharmacy, the lab, the store, inpatient wards (IPD) and outpatient clinics (OPD), on any floor, calling the lift by itself, so staff walk less and spend more time with patients.">หุ่นยนต์ตัวเดียวสำหรับทั้งโรงพยาบาล ขนยา เวชภัณฑ์ สิ่งส่งตรวจ เอกสาร และของที่ต้องแช่เย็น ระหว่างห้องยา ห้องแล็บ คลังพัสดุ หอผู้ป่วยใน (IPD) และแผนกผู้ป่วยนอก (OPD) ข้ามชั้นโดยเรียกลิฟต์ได้เอง เพื่อให้บุคลากรเดินน้อยลง และมีเวลาดูแลผู้ป่วยมากขึ้น</p>
       <ul class="chips">
         <li data-en="Works in <b>IPD and OPD</b>">ใช้ได้ทั้ง <b>IPD และ OPD</b></li>
         <li data-en="Locked box that fits an <b>ice box</b>">กล่องล็อก ใส่<b>กล่องเย็น</b>ได้</li>
-        <li data-en="Rides the <b>lift</b> between floors">ขึ้น<b>ลิฟต์</b>ข้ามชั้นได้</li>
+        <li data-en="Calls the <b>lift</b> by itself">เรียก<b>ลิฟต์</b>ได้เอง</li>
         <li data-en="Opened by <b>PIN / QR</b>">เปิดด้วย <b>PIN / QR</b></li>
         <li data-en="Parts under <b>฿25,000</b>">ต้นทุนอุปกรณ์ไม่เกิน <b>฿25,000</b></li>
       </ul>
@@ -331,17 +331,17 @@ footer li{margin-bottom:4px}
 <section class="alt">
   <div class="wrap">
     <span class="eyebrow" data-en="Between floors">ข้ามชั้น</span>
-    <h2 data-en="It rides the lift">ขึ้นลิฟต์ข้ามชั้นได้</h2>
-    <p class="sub" data-en="Wards, clinics, the lab and the pharmacy are often on different floors, so the robot is sized to fit a standard passenger lift: about 60 × 45 cm, smaller than a wheelchair.">หอผู้ป่วย ห้องตรวจ ห้องแล็บ และห้องยามักอยู่คนละชั้น หุ่นยนต์จึงออกแบบให้เข้าลิฟต์โดยสารมาตรฐานได้ ขนาดฐานประมาณ 60 × 45 cm เล็กกว่ารถเข็นผู้ป่วย</p>
+    <h2 data-en="It calls the lift by itself">เรียกลิฟต์และขึ้นลิฟต์ได้เอง</h2>
+    <p class="sub" data-en="Wards, clinics, the lab and the pharmacy are often on different floors. The robot calls the lift and chooses the floor itself, without asking anyone, and is sized to fit a standard passenger lift: about 60 × 45 cm, smaller than a wheelchair.">หอผู้ป่วย ห้องตรวจ ห้องแล็บ และห้องยามักอยู่คนละชั้น หุ่นยนต์เรียกลิฟต์และเลือกชั้นได้เอง โดยไม่ต้องขอให้ใครช่วย และออกแบบให้เข้าลิฟต์โดยสารมาตรฐานได้ ขนาดฐานประมาณ 60 × 45 cm เล็กกว่ารถเข็นผู้ป่วย</p>
     <ol class="liftsteps">
-      <li><b data-en="Wait">รอลิฟต์</b><span data-en="It waits beside the lift door, out of the way.">จอดรอข้างประตูลิฟต์ ไม่ขวางทาง</span></li>
+      <li><b data-en="Call">เรียกลิฟต์</b><span data-en="At the lift door it sends a wireless signal, and the button pusher presses the call button.">เมื่อถึงหน้าลิฟต์ หุ่นยนต์ส่งสัญญาณไร้สาย ตัวกดปุ่มจะกดปุ่มเรียกลิฟต์ให้</span></li>
       <li><b data-en="Enter">เข้าลิฟต์</b><span data-en="LiDAR sees the door open and checks there is room. Patients, beds and wheelchairs always go first.">LiDAR เห็นว่าประตูเปิดและมีที่ว่างพอ ผู้ป่วย เตียง และรถเข็นได้ไปก่อนเสมอ</span></li>
-      <li><b data-en="Ride">โดยสาร</b><span data-en="A pressure sensor tells which floor it is on as the lift moves.">เซนเซอร์ความกดอากาศบอกว่าอยู่ชั้นใดขณะลิฟต์เคลื่อนที่</span></li>
+      <li><b data-en="Choose the floor">เลือกชั้น</b><span data-en="The pusher inside the lift presses the destination floor. A pressure sensor confirms each floor as the lift moves.">ตัวกดปุ่มภายในลิฟต์กดชั้นปลายทาง เซนเซอร์ความกดอากาศยืนยันชั้นขณะลิฟต์เคลื่อนที่</span></li>
       <li><b data-en="Exit">ออกจากลิฟต์</b><span data-en="At the right floor it drives out and switches to that floor's map.">ถึงชั้นที่ต้องการ วิ่งออกและเปลี่ยนไปใช้แผนที่ของชั้นนั้น</span></li>
     </ol>
     <div class="grid g2" style="margin-top:20px">
-      <div class="card"><span class="tag" data-en="Prototype">ต้นแบบ</span><h3 data-en="Stage 1: it asks for help">ระยะที่ 1: ขอให้คนช่วยกดลิฟต์</h3><p data-en="The screen and a short voice message ask a person nearby to press the button and the floor. No changes to the lift are needed, so it can be tried on day one.">หน้าจอและเสียงพูดสั้น ๆ ขอให้คนที่อยู่ใกล้ช่วยกดเรียกลิฟต์และกดชั้น ไม่ต้องดัดแปลงลิฟต์ จึงทดลองได้ทันที</p></div>
-      <div class="card"><span class="tag later" data-en="Next stage">ระยะถัดไป</span><h3 data-en="Stage 2: it calls the lift itself">ระยะที่ 2: เรียกลิฟต์ได้เอง</h3><p data-en="A small lift-interface box, installed with the hospital's engineers and the lift company, lets the robot call the lift and choose the floor. Open-RMF already supports lifts this way.">กล่องเชื่อมต่อลิฟต์ขนาดเล็ก ติดตั้งร่วมกับฝ่ายวิศวกรรมของโรงพยาบาลและบริษัทลิฟต์ ทำให้หุ่นยนต์เรียกลิฟต์และเลือกชั้นได้เอง ซึ่ง Open-RMF รองรับการทำงานแบบนี้อยู่แล้ว</p></div>
+      <div class="card"><span class="tag" data-en="Prototype">ต้นแบบ</span><h3 data-en="Wireless button pushers">ตัวกดปุ่มลิฟต์ไร้สาย</h3><p data-en="A small battery-powered device (ESP32 and a servo) clamps over each lift button the robot needs: the call button on each floor, and the floor buttons inside the lift. The robot talks to them directly over short-range radio, so it works even where Wi-Fi is weak inside the lift. Nothing is wired into the lift and the devices come off cleanly, but the building's engineers must approve them first.">อุปกรณ์ขนาดเล็กใช้แบตเตอรี่ (ESP32 และเซอร์โว) ยึดครอบปุ่มลิฟต์ที่หุ่นยนต์ต้องใช้ คือปุ่มเรียกลิฟต์หน้าลิฟต์แต่ละชั้น และปุ่มเลือกชั้นภายในลิฟต์ หุ่นยนต์สั่งงานโดยตรงผ่านคลื่นวิทยุระยะสั้น จึงใช้ได้แม้สัญญาณ Wi-Fi ในลิฟต์อ่อน ไม่ต้องต่อสายเข้าระบบลิฟต์และถอดออกได้โดยไม่ทิ้งร่องรอย แต่ต้องได้รับอนุญาตจากฝ่ายวิศวกรรมอาคารก่อน</p></div>
+      <div class="card"><span class="tag later" data-en="Full use">ใช้งานจริง</span><h3 data-en="Connected to the lift system">เชื่อมต่อระบบลิฟต์โดยตรง</h3><p data-en="For everyday use across the hospital, a lift-interface box installed by the lift company lets the robot call lifts and choose floors through the lift's own controls. Open-RMF already supports lifts this way.">เมื่อใช้งานประจำทั่วโรงพยาบาล ให้บริษัทลิฟต์ติดตั้งกล่องเชื่อมต่อ ทำให้หุ่นยนต์เรียกลิฟต์และเลือกชั้นผ่านระบบควบคุมของลิฟต์เอง ซึ่ง Open-RMF รองรับการทำงานแบบนี้อยู่แล้ว</p></div>
     </div>
   </div>
 </section>
@@ -447,7 +447,7 @@ footer li{margin-bottom:4px}
       <ol class="steps">
         <li><b data-en="Request">สั่งงาน</b><span data-en="Staff at a clinic, a ward or the pharmacy create a delivery on a tablet or phone: what, from where, to whom.">เจ้าหน้าที่ที่ห้องตรวจ หอผู้ป่วย หรือห้องยา สร้างคำสั่งบนแท็บเล็ตหรือโทรศัพท์: ส่งอะไร จากที่ไหน ถึงใคร</span></li>
         <li><b data-en="Load and lock">ใส่ของและล็อก</b><span data-en="The robot comes to the sender. Staff put the items, or the ice box, in the box, close the lid, and it locks.">หุ่นยนต์มารับที่จุดส่ง เจ้าหน้าที่วางของหรือกล่องเย็นลงในกล่อง ปิดฝา แล้วล็อกทันที</span></li>
-        <li><b data-en="Drive safely">เดินทางอย่างปลอดภัย</b><span data-en="It follows the mapped corridor, takes the lift if the stop is on another floor, slows down near people and waits when the way is blocked.">วิ่งตามแผนที่ทางเดิน ขึ้นลิฟต์หากปลายทางอยู่ต่างชั้น ชะลอความเร็วเมื่อใกล้คน และรอเมื่อทางถูกกีดขวาง</span></li>
+        <li><b data-en="Drive safely">เดินทางอย่างปลอดภัย</b><span data-en="It follows the mapped corridor, calls and rides the lift by itself if the stop is on another floor, slows down near people and waits when the way is blocked.">วิ่งตามแผนที่ทางเดิน เรียกลิฟต์และขึ้นลิฟต์เองหากปลายทางอยู่ต่างชั้น ชะลอความเร็วเมื่อใกล้คน และรอเมื่อทางถูกกีดขวาง</span></li>
         <li><b data-en="Hand over">ส่งมอบ</b><span data-en="The receiver unlocks the lid with a PIN or QR code. The delivery, and the temperature for cold items, are recorded.">ผู้รับปลดล็อกฝาด้วย PIN หรือ QR ระบบบันทึกการส่งมอบ และอุณหภูมิสำหรับของแช่เย็น</span></li>
         <li><b data-en="Return and charge">กลับและชาร์จ</b><span data-en="With no jobs waiting, it returns to its charging spot.">เมื่อไม่มีงาน หุ่นยนต์กลับไปยังจุดชาร์จเอง</span></li>
       </ol>
@@ -550,10 +550,11 @@ footer li{margin-bottom:4px}
         <tr><td data-en="Lockable cargo box with lid and dividers">กล่องขนส่งพร้อมฝาล็อกและแผ่นกั้น</td><td class="num">≈ ฿4,000</td><td data-en="About 50 × 35 × 35 cm inside; aluminium profile, acrylic sheet and 3D-printed parts">ขนาดภายในประมาณ 50 × 35 × 35 cm ทำจากอะลูมิเนียมโปรไฟล์ แผ่นอะคริลิก และชิ้นส่วนพิมพ์ 3 มิติ</td></tr>
         <tr><td data-en="Electric lid lock and ESP32 board">กลอนไฟฟ้าสำหรับฝา และบอร์ด ESP32</td><td class="num">≈ ฿600</td><td data-en="Opens the lid by PIN or QR">เปิดฝาด้วย PIN หรือ QR</td></tr>
         <tr><td data-en="Ice box, ice packs and temperature sensor">กล่องเย็น เจลเย็น และเซนเซอร์อุณหภูมิ</td><td class="num">≈ ฿800</td><td data-en="Standard 20–25 litre ice box; the temperature is saved with each delivery">กล่องเย็นขนาดมาตรฐาน 20–25 ลิตร บันทึกอุณหภูมิกับการส่งแต่ละครั้ง</td></tr>
-        <tr><td data-en="Used Android tablet">แท็บเล็ต Android มือสอง</td><td class="num">≈ ฿3,000</td><td data-en="On-robot screen and QR scanner">หน้าจอบนตัวหุ่นและหน้าสแกน QR</td></tr>
+        <tr><td data-en="7-inch touch screen">จอสัมผัส 7 นิ้ว</td><td class="num">≈ ฿1,500</td><td data-en="Destination, status and PIN entry; the USB camera reads QR codes">แสดงปลายทาง สถานะ และใส่ PIN ส่วน QR อ่านด้วยกล้อง USB</td></tr>
         <tr><td data-en="Emergency stop, DC-DC converter, fuses and wiring">ปุ่มหยุดฉุกเฉิน ตัวแปลงไฟ ฟิวส์ และสายไฟ</td><td class="num">≈ ฿1,500</td><td></td></tr>
-        <tr><td data-en="Pressure sensor and speaker">เซนเซอร์ความกดอากาศและลำโพง</td><td class="num">≈ ฿300</td><td data-en="Knows which floor it is on in the lift; asks people to press the lift button">รู้ว่าอยู่ชั้นใดขณะอยู่ในลิฟต์ และพูดขอให้คนช่วยกดลิฟต์</td></tr>
-        <tr><td data-en="Contingency">เผื่อค่าใช้จ่ายที่ไม่คาดคิด</td><td class="num">≈ ฿3,500</td><td data-en="About 20%">ประมาณ 20%</td></tr>
+        <tr><td data-en="Pressure sensor and speaker">เซนเซอร์ความกดอากาศและลำโพง</td><td class="num">≈ ฿300</td><td data-en="Confirms the floor in the lift; announces itself to people nearby">ยืนยันชั้นขณะอยู่ในลิฟต์ และส่งเสียงแจ้งคนรอบข้าง</td></tr>
+        <tr><td data-en="4 wireless lift-button pushers">ตัวกดปุ่มลิฟต์ไร้สาย 4 ชุด</td><td class="num">≈ ฿1,800</td><td data-en="ESP32, servo and battery each: call buttons on 2 floors and 2 floor buttons inside the lift">แต่ละชุดมี ESP32 เซอร์โว และแบตเตอรี่ สำหรับปุ่มเรียกลิฟต์ 2 ชั้น และปุ่มเลือกชั้นในลิฟต์ 2 ปุ่ม</td></tr>
+        <tr><td data-en="Contingency">เผื่อค่าใช้จ่ายที่ไม่คาดคิด</td><td class="num">≈ ฿3,200</td><td data-en="About 15%">ประมาณ 15%</td></tr>
         <tr class="total"><td data-en="First prototype">ต้นแบบคันแรก</td><td class="num">≈ ฿24,000</td><td data-en="Under ฿25,000. Commercial hospital delivery robots usually cost many times more.">ไม่เกิน ฿25,000 · หุ่นยนต์ขนส่งในโรงพยาบาลเชิงพาณิชย์มักมีราคาสูงกว่าหลายเท่า</td></tr>
       </tbody>
     </table>
@@ -582,8 +583,8 @@ footer li{margin-bottom:4px}
     <p class="sub" data-en="Built by an ARIC intern team, with simulation, building and the hospital study running in parallel.">สร้างโดยทีมนักศึกษาฝึกงานของ ARIC โดยทำงานจำลอง สร้างหุ่น และศึกษางานในโรงพยาบาลไปพร้อมกัน</p>
     <div class="tl">
       <div class="ph"><div class="bar"></div><div class="when" data-en="Weeks 1–4">สัปดาห์ 1–4</div><h3 data-en="Study and simulate">ศึกษาและจำลอง</h3><ul><li data-en="Watch how deliveries work on a ward and in OPD">ศึกษาการรับ-ส่งของในหอผู้ป่วยและ OPD</li><li data-en="Choose one IPD and one OPD route">เลือกเส้นทาง IPD 1 เส้น และ OPD 1 เส้น</li><li data-en="Routes working in the hospital simulation">ทดสอบเส้นทางในโรงพยาบาลจำลอง</li></ul></div>
-      <div class="ph"><div class="bar"></div><div class="when" data-en="Weeks 5–10">สัปดาห์ 5–10</div><h3 data-en="Build">สร้างหุ่น</h3><ul><li data-en="Build the hoverboard base">ประกอบฐานฮอเวอร์บอร์ด</li><li data-en="Add LiDAR, camera, Raspberry Pi">ติดตั้ง LiDAR กล้อง และ Raspberry Pi</li><li data-en="Locked box, ice box sensor and the request app">กล่องล็อก เซนเซอร์กล่องเย็น และแอปสั่งงาน</li></ul></div>
-      <div class="ph"><div class="bar"></div><div class="when" data-en="Weeks 11–16">สัปดาห์ 11–16</div><h3 data-en="Corridor trials">ทดลองในทางเดินจริง</h3><ul><li data-en="Map a corridor, then a ward and an OPD area">ทำแผนที่ทางเดิน แล้วจึงหอผู้ป่วยและพื้นที่ OPD</li><li data-en="Pharmacy → ward, and OPD → lab with the ice box">ห้องยา → หอผู้ป่วย และ OPD → แล็บ ด้วยกล่องเย็น</li><li data-en="One lift ride between two floors">ขึ้นลิฟต์ข้าม 2 ชั้น</li><li data-en="Safety checklist met">ผ่านรายการตรวจความปลอดภัย</li></ul></div>
+      <div class="ph"><div class="bar"></div><div class="when" data-en="Weeks 5–10">สัปดาห์ 5–10</div><h3 data-en="Build">สร้างหุ่น</h3><ul><li data-en="Build the hoverboard base">ประกอบฐานฮอเวอร์บอร์ด</li><li data-en="Add LiDAR, camera, Raspberry Pi">ติดตั้ง LiDAR กล้อง และ Raspberry Pi</li><li data-en="Locked box, ice box sensor, lift-button pushers and the request app">กล่องล็อก เซนเซอร์กล่องเย็น ตัวกดปุ่มลิฟต์ และแอปสั่งงาน</li></ul></div>
+      <div class="ph"><div class="bar"></div><div class="when" data-en="Weeks 11–16">สัปดาห์ 11–16</div><h3 data-en="Corridor trials">ทดลองในทางเดินจริง</h3><ul><li data-en="Map a corridor, then a ward and an OPD area">ทำแผนที่ทางเดิน แล้วจึงหอผู้ป่วยและพื้นที่ OPD</li><li data-en="Pharmacy → ward, and OPD → lab with the ice box">ห้องยา → หอผู้ป่วย และ OPD → แล็บ ด้วยกล่องเย็น</li><li data-en="Calls and rides the lift between two floors on its own">เรียกและขึ้นลิฟต์เองข้าม 2 ชั้น</li><li data-en="Safety checklist met">ผ่านรายการตรวจความปลอดภัย</li></ul></div>
       <div class="ph"><div class="bar"></div><div class="when" data-en="23 April 2027">23 เมษายน 2570</div><h3 data-en="Launch day">Launch Day</h3><ul><li data-en="Live delivery demo">สาธิตการส่งของจริง</li><li data-en="Results from the trials">นำเสนอผลการทดลอง</li></ul></div>
     </div>
   </div>
@@ -616,7 +617,7 @@ footer li{margin-bottom:4px}
         <span class="eyebrow" data-en="The team">ทีม</span>
         <h2 data-en="Four roles">4 บทบาท</h2>
         <div class="grid" style="margin-top:20px">
-          <div class="card role"><b data-en="Robot build and electronics">สร้างหุ่นและอิเล็กทรอนิกส์</b><p data-en="Hoverboard base, power, locked box, ice box sensor">ฐานฮอเวอร์บอร์ด ระบบไฟ กล่องล็อก และเซนเซอร์กล่องเย็น</p></div>
+          <div class="card role"><b data-en="Robot build and electronics">สร้างหุ่นและอิเล็กทรอนิกส์</b><p data-en="Hoverboard base, power, locked box, ice box sensor, lift-button pushers">ฐานฮอเวอร์บอร์ด ระบบไฟ กล่องล็อก เซนเซอร์กล่องเย็น และตัวกดปุ่มลิฟต์</p></div>
           <div class="card role"><b data-en="Navigation">การนำทาง</b><p data-en="Maps for each floor, routes, lift rides, safe driving around people">แผนที่ทุกชั้น เส้นทาง การขึ้นลิฟต์ และการวิ่งอย่างปลอดภัยรอบคน</p></div>
           <div class="card role"><b data-en="Logistics app">แอปจัดการการขนส่ง</b><p data-en="Requests, tracking, PIN/QR receipt, delivery and temperature log">สั่งงาน ติดตาม รับของด้วย PIN/QR และบันทึกการส่งและอุณหภูมิ</p></div>
           <div class="card role"><b data-en="Hospital study and safety">ศึกษางานในโรงพยาบาลและความปลอดภัย</b><p data-en="How deliveries work today on wards and in OPD, safety checklist, agreements with each area">การรับ-ส่งของในปัจจุบันทั้งหอผู้ป่วยและ OPD รายการตรวจความปลอดภัย และข้อตกลงกับแต่ละพื้นที่</p></div>
@@ -626,7 +627,7 @@ footer li{margin-bottom:4px}
         <span class="eyebrow" data-en="What comes next">ก้าวต่อไป</span>
         <h2 data-en="From one robot to a hospital service">จากหุ่นหนึ่งตัว <span class="nw">สู่บริการของทั้งโรงพยาบาล</span></h2>
         <div class="grid" style="margin-top:20px">
-          <div class="card"><h3 data-en="Calls the lift by itself, more robots">เรียกลิฟต์ได้เอง และเพิ่มจำนวนหุ่น</h3><p data-en="A lift-interface box, then Open-RMF to coordinate a fleet across floors and buildings.">ติดตั้งกล่องเชื่อมต่อลิฟต์ แล้วใช้ Open-RMF ประสานหุ่นหลายตัวข้ามชั้นและข้ามอาคาร</p></div>
+          <div class="card"><h3 data-en="Connected lifts, more robots">เชื่อมระบบลิฟต์โดยตรง และเพิ่มจำนวนหุ่น</h3><p data-en="A lift-interface box from the lift company, then Open-RMF to coordinate a fleet across floors and buildings.">ติดตั้งกล่องเชื่อมต่อจากบริษัทลิฟต์ แล้วใช้ Open-RMF ประสานหุ่นหลายตัวข้ามชั้นและข้ามอาคาร</p></div>
           <div class="card"><h3 data-en="Pilot at MFU Medical Center">นำร่องที่ศูนย์การแพทย์ มฟล.</h3><p data-en="A supervised pilot on one ward and one OPD clinic, measured against today's workload.">ทดลองใช้ในหอผู้ป่วยหนึ่งหอและห้องตรวจ OPD หนึ่งแห่งภายใต้การดูแล และวัดผลเทียบกับภาระงานปัจจุบัน</p></div>
           <div class="card"><h3 data-en="Part of ARIC's care robotics">ส่วนหนึ่งของหุ่นยนต์เพื่อการดูแลของ ARIC</h3><p data-en="Alongside CareSight (fall detection and coaching) and the Open Duck Mini companion robot.">ทำงานร่วมกับ CareSight (ตรวจจับการล้มและโค้ชออกกำลังกาย) และหุ่นยนต์เพื่อน Open Duck Mini</p></div>
         </div>
@@ -679,8 +680,6 @@ footer li{margin-bottom:4px}
   if (start === 'en') set('en');
 })();
 </script>
-
-
 
 
 
@@ -745,6 +744,8 @@ footer li{margin-bottom:4px}
       mesh(B(0.42, 1.14, 0.04), steel, r.x+0.215, 0.57, -1.2);
       mesh(B(0.012, 1.14, 0.045), mat(0x6b7787), r.x, 0.57, -1.198);
       mesh(B(0.08, 0.16, 0.03), mat(0x16202c), r.x+0.6, 0.6, -1.2);
+      mesh(B(0.1, 0.07, 0.05), mat(0x0f7c7a), r.x+0.6, 0.71, -1.17);
+      mesh(B(0.03, 0.03, 0.03), mat(0x2bb3a8, {emissive:0x2bb3a8, emissiveIntensity:.6}), r.x+0.6, 0.71, -1.14);
       mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.02, 16), mat(0xE4B04A, {emissive:0xE4B04A, emissiveIntensity:.5}), r.x+0.6, 0.64, -1.18).rotation.x = Math.PI/2;
       mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.02, 16), mat(0x9aa6b4), r.x+0.6, 0.56, -1.18).rotation.x = Math.PI/2;
     } else {
