@@ -173,7 +173,7 @@ footer li{margin-bottom:4px}
       <h1 data-en="Ward Logistics Robot<small>Medicine and supply delivery on hospital wards</small>">หุ่นยนต์ขนส่ง<br>ในหอผู้ป่วย<small>Ward Logistics Robot</small></h1>
       <p class="lead" data-en="A robot that carries medicine, supplies, linen and specimens between the pharmacy, the store, the nurse station and patient rooms, so nurses walk less and spend more time with patients.">หุ่นยนต์ที่ขนยา เวชภัณฑ์ ผ้า และสิ่งส่งตรวจ ระหว่างห้องยา คลังพัสดุ จุดพยาบาล และห้องผู้ป่วย เพื่อให้พยาบาลเดินน้อยลง และมีเวลาดูแลผู้ป่วยมากขึ้น</p>
       <ul class="chips">
-        <li data-en="Carries up to <b>90 kg</b>">รับน้ำหนักได้ถึง <b>90 kg</b></li>
+        <li data-en="Parts under <b>฿25,000</b>">ต้นทุนอุปกรณ์ไม่เกิน <b>฿25,000</b></li>
         <li data-en="Locked drawers, opened by <b>PIN / QR</b>">ลิ้นชักล็อก เปิดด้วย <b>PIN / QR</b></li>
         <li data-en="Built from <b>open-source</b> designs">สร้างจากแบบ<b>โอเพนซอร์ส</b></li>
         <li data-en="Prototype in <b>4 months</b>">ต้นแบบภายใน <b>4 เดือน</b></li>
@@ -389,9 +389,9 @@ footer li{margin-bottom:4px}
         <li><span class="k">2</span><div><b data-en="LiDAR">LiDAR</b><span data-en="Maps the ward and sees obstacles">ทำแผนที่และมองเห็นสิ่งกีดขวาง</span></div></li>
         <li><span class="k">3</span><div><b data-en="Camera">กล้อง</b><span data-en="Notices people, beds and wheelchairs">สังเกตคน เตียง และรถเข็น</span></div></li>
         <li><span class="k">4</span><div><b data-en="Locked drawers">ลิ้นชักล็อก</b><span data-en="Opened only by the right person">เปิดได้เฉพาะผู้มีสิทธิ์</span></div></li>
-        <li><span class="k">5</span><div><b data-en="Jetson computer">คอมพิวเตอร์ Jetson</b><span data-en="Runs navigation and AI on board">ประมวลผลการนำทางและ AI บนตัวหุ่น</span></div></li>
+        <li><span class="k">5</span><div><b data-en="Raspberry Pi 5">Raspberry Pi 5</b><span data-en="Runs navigation on board">ประมวลผลการนำทางบนตัวหุ่น</span></div></li>
         <li><span class="k">6</span><div><b data-en="Emergency stop">ปุ่มหยุดฉุกเฉิน</b><span data-en="Anyone can stop it at once">ทุกคนกดหยุดได้ทันที</span></div></li>
-        <li><span class="k">7</span><div><b data-en="Hoverboard drive base">ฐานล้อจากฮอเวอร์บอร์ด</b><span data-en="Strong, cheap motors and battery">มอเตอร์แรงและแบตเตอรี่ ราคาประหยัด</span></div></li>
+        <li><span class="k">7</span><div><b data-en="Used hoverboard base">ฐานล้อจากฮอเวอร์บอร์ดมือสอง</b><span data-en="Motors, battery and motor board in one">ได้มอเตอร์ แบตเตอรี่ และบอร์ดควบคุมในชิ้นเดียว</span></div></li>
       </ul>
     </div>
   </div>
@@ -406,7 +406,7 @@ footer li{margin-bottom:4px}
     <div class="grid g4">
       <div class="card">
         <h3><a href="https://github.com/LinusNEP/ROMR" target="_blank" rel="noopener">ROMR</a></h3>
-        <p data-en="The robot body: a hoverboard-based mobile robot, carrying up to 90 kg, under US$1,500 to build (HardwareX, 2023). GPL v3.">ตัวหุ่นยนต์: ฐานจากฮอเวอร์บอร์ด รับน้ำหนักได้ถึง 90 kg ต้นทุนไม่เกิน US$1,500 (HardwareX, 2023) สัญญาอนุญาต GPL v3</p>
+        <p data-en="The body design: a hoverboard-based mobile robot (HardwareX, 2023, GPL v3). We keep its layout but use cheaper parts: a used hoverboard and a Raspberry Pi.">แบบตัวหุ่นยนต์: หุ่นยนต์เคลื่อนที่ที่ใช้ฐานฮอเวอร์บอร์ด (HardwareX, 2023, GPL v3) เราใช้โครงสร้างเดียวกันแต่เลือกอุปกรณ์ที่ถูกกว่า คือฮอเวอร์บอร์ดมือสองและ Raspberry Pi</p>
         <span class="tag" data-en="Body">ตัวหุ่น</span>
       </div>
       <div class="card">
@@ -432,18 +432,24 @@ footer li{margin-bottom:4px}
 <section class="alt">
   <div class="wrap">
     <span class="eyebrow" data-en="Prototype cost">งบต้นแบบ</span>
-    <h2 data-en="About ฿75,000 for the first robot">ต้นแบบคันแรก ประมาณ ฿75,000</h2>
-    <p class="sub" data-en="A rough estimate for one prototype. Final figures come after the ward study and quotations.">ประมาณการเบื้องต้นสำหรับต้นแบบ 1 คัน ตัวเลขจริงจะสรุปหลังศึกษาหอผู้ป่วยและขอใบเสนอราคา</p>
+    <h2 data-en="Under ฿25,000 for the first robot">ต้นแบบคันแรก ไม่เกิน ฿25,000</h2>
+    <p class="sub" data-en="Low cost by design: a used hoverboard gives motors and battery for a fraction of new parts, and a Raspberry Pi is enough to run navigation.">ราคาถูกตั้งแต่การออกแบบ ฮอเวอร์บอร์ดมือสองให้ทั้งมอเตอร์และแบตเตอรี่ในราคาเพียงเศษเสี้ยวของการซื้อใหม่ และ Raspberry Pi ก็เพียงพอสำหรับการนำทาง</p>
     <table>
       <thead><tr><th data-en="Item">รายการ</th><th data-en="Estimate">ประมาณการ</th><th data-en="Note">หมายเหตุ</th></tr></thead>
       <tbody>
-        <tr><td data-en="ROMR robot base">ฐานหุ่นยนต์ ROMR</td><td class="num">≈ ฿62,000</td><td data-en="Under US$1,500, as published by the ROMR authors">ไม่เกิน US$1,500 ตามที่ผู้พัฒนา ROMR เผยแพร่</td></tr>
-        <tr><td data-en="Jetson Orin Nano computer">คอมพิวเตอร์ Jetson Orin Nano</td><td class="num">≈ ฿13,000</td><td data-en="For navigation and AI on board">สำหรับการนำทางและ AI บนตัวหุ่น</td></tr>
-        <tr><td data-en="Locked drawers, screen, tablet app">ลิ้นชักล็อก หน้าจอ แอปบนแท็บเล็ต</td><td class="num" data-en="To be set">รอประเมิน</td><td data-en="Mostly 3D printing and parts we already have">ส่วนใหญ่ใช้การพิมพ์ 3 มิติและอุปกรณ์ที่มีอยู่</td></tr>
-        <tr class="total"><td data-en="First prototype">ต้นแบบคันแรก</td><td class="num">≈ ฿75,000+</td><td data-en="Commercial hospital delivery robots usually cost many times more">หุ่นยนต์ขนส่งในโรงพยาบาลเชิงพาณิชย์มักมีราคาสูงกว่าหลายเท่า</td></tr>
+        <tr><td data-en="Used hoverboard">ฮอเวอร์บอร์ดมือสอง</td><td class="num">≈ ฿3,000</td><td data-en="Two hub motors, battery and motor board in one; reflashed with open-source firmware">ได้มอเตอร์ในล้อ 2 ตัว แบตเตอรี่ และบอร์ดควบคุมในชิ้นเดียว แฟลชเฟิร์มแวร์โอเพนซอร์สใหม่</td></tr>
+        <tr><td data-en="Raspberry Pi 5 (8 GB) with cooler and SD card">Raspberry Pi 5 (8 GB) พร้อมพัดลมและการ์ด SD</td><td class="num">≈ ฿3,500</td><td data-en="Runs ROS 2 navigation on board">ประมวลผลการนำทาง ROS 2 บนตัวหุ่น</td></tr>
+        <tr><td data-en="Entry-level 2D LiDAR">LiDAR 2 มิติ รุ่นเริ่มต้น</td><td class="num">≈ ฿3,000</td><td data-en="Mapping and obstacle detection">ทำแผนที่และมองเห็นสิ่งกีดขวาง</td></tr>
+        <tr><td data-en="USB camera">กล้อง USB</td><td class="num">≈ ฿800</td><td data-en="Notices people, beds and wheelchairs">สังเกตคน เตียง และรถเข็น</td></tr>
+        <tr><td data-en="Body frame and 3 drawers">โครงตัวหุ่นและลิ้นชัก 3 ช่อง</td><td class="num">≈ ฿4,000</td><td data-en="Aluminium profile, acrylic sheet and 3D-printed parts">อะลูมิเนียมโปรไฟล์ แผ่นอะคริลิก และชิ้นส่วนพิมพ์ 3 มิติ</td></tr>
+        <tr><td data-en="3 electric locks and an ESP32 board">กลอนไฟฟ้า 3 ชุด และบอร์ด ESP32</td><td class="num">≈ ฿1,200</td><td data-en="Opens the drawers by PIN or QR">เปิดลิ้นชักด้วย PIN หรือ QR</td></tr>
+        <tr><td data-en="Used Android tablet">แท็บเล็ต Android มือสอง</td><td class="num">≈ ฿3,000</td><td data-en="On-robot screen and QR scanner">หน้าจอบนตัวหุ่นและหน้าสแกน QR</td></tr>
+        <tr><td data-en="Emergency stop, DC-DC converter, fuses and wiring">ปุ่มหยุดฉุกเฉิน ตัวแปลงไฟ ฟิวส์ และสายไฟ</td><td class="num">≈ ฿1,500</td><td data-en=""></td></tr>
+        <tr><td data-en="Contingency">เผื่อค่าใช้จ่ายที่ไม่คาดคิด</td><td class="num">≈ ฿4,000</td><td data-en="About 20%">ประมาณ 20%</td></tr>
+        <tr class="total"><td data-en="First prototype">ต้นแบบคันแรก</td><td class="num">≈ ฿24,000</td><td data-en="Under ฿25,000. Commercial hospital delivery robots usually cost many times more.">ไม่เกิน ฿25,000 · หุ่นยนต์ขนส่งในโรงพยาบาลเชิงพาณิชย์มักมีราคาสูงกว่าหลายเท่า</td></tr>
       </tbody>
     </table>
-    <p class="note" data-en="US$ figures converted at ฿41 per US$, which includes typical import costs and VAT.">แปลงค่าเงินที่ ฿41 ต่อ US$ ซึ่งรวมค่านำเข้าและภาษีมูลค่าเพิ่มโดยประมาณแล้ว</p>
+    <p class="note" data-en="Approximate Thai retail prices including VAT; final figures come after quotations. If camera AI later needs more computing power, the Raspberry Pi can be swapped for a Jetson board.">ราคาขายปลีกในไทยโดยประมาณ รวมภาษีมูลค่าเพิ่ม ตัวเลขจริงจะสรุปหลังขอใบเสนอราคา หากภายหลังต้องการประมวลผล AI จากกล้องมากขึ้น เปลี่ยน Raspberry Pi เป็นบอร์ด Jetson ได้</p>
   </div>
 </section>
 
@@ -468,7 +474,7 @@ footer li{margin-bottom:4px}
     <p class="sub" data-en="Built by an ARIC intern team, with simulation, building and the ward study running in parallel.">สร้างโดยทีมนักศึกษาฝึกงานของ ARIC โดยทำงานจำลอง สร้างหุ่น และศึกษาหอผู้ป่วยไปพร้อมกัน</p>
     <div class="tl">
       <div class="ph"><div class="bar"></div><div class="when" data-en="Weeks 1–4">สัปดาห์ 1–4</div><h3 data-en="Study and simulate">ศึกษาและจำลอง</h3><ul><li data-en="Watch how deliveries work today">ศึกษาการรับ-ส่งของในปัจจุบัน</li><li data-en="Choose two routes">เลือก 2 เส้นทางแรก</li><li data-en="Routes working in the hospital simulation">ทดสอบเส้นทางในโรงพยาบาลจำลอง</li></ul></div>
-      <div class="ph"><div class="bar"></div><div class="when" data-en="Weeks 5–10">สัปดาห์ 5–10</div><h3 data-en="Build">สร้างหุ่น</h3><ul><li data-en="Build ROMR">ประกอบ ROMR</li><li data-en="Add LiDAR, camera, Jetson">ติดตั้ง LiDAR กล้อง และ Jetson</li><li data-en="Locked drawers and the nurse app">ลิ้นชักล็อกและแอปสำหรับพยาบาล</li></ul></div>
+      <div class="ph"><div class="bar"></div><div class="when" data-en="Weeks 5–10">สัปดาห์ 5–10</div><h3 data-en="Build">สร้างหุ่น</h3><ul><li data-en="Build the hoverboard base">ประกอบฐานฮอเวอร์บอร์ด</li><li data-en="Add LiDAR, camera, Raspberry Pi">ติดตั้ง LiDAR กล้อง และ Raspberry Pi</li><li data-en="Locked drawers and the nurse app">ลิ้นชักล็อกและแอปสำหรับพยาบาล</li></ul></div>
       <div class="ph"><div class="bar"></div><div class="when" data-en="Weeks 11–16">สัปดาห์ 11–16</div><h3 data-en="Corridor trials">ทดลองในทางเดินจริง</h3><ul><li data-en="Map a corridor, then a ward">ทำแผนที่ทางเดิน แล้วจึงหอผู้ป่วย</li><li data-en="Nurse station → room → back">จุดพยาบาล → ห้องผู้ป่วย → กลับ</li><li data-en="Safety checklist met">ผ่านรายการตรวจความปลอดภัย</li></ul></div>
       <div class="ph"><div class="bar"></div><div class="when" data-en="23 April 2027">23 เมษายน 2570</div><h3 data-en="Launch day">Launch Day</h3><ul><li data-en="Live delivery demo">สาธิตการส่งของจริง</li><li data-en="Results from the trials">นำเสนอผลการทดลอง</li></ul></div>
     </div>
@@ -536,6 +542,7 @@ footer li{margin-bottom:4px}
         <li><a href="https://github.com/Shabaz1007/hospital-robot-navigation" target="_blank" rel="noopener">hospital-robot-navigation (ROS 2 Jazzy, Nav2, SLAM)</a></li>
         <li><a href="https://www.openrobotics.org/blog/2021/2/10/romi-h-bringing-robot-traffic-control-to-healthcare" target="_blank" rel="noopener">RoMi-H / Open-RMF: robot traffic control for healthcare</a></li>
         <li><a href="https://www.frontiersin.org/journals/robotics-and-ai/articles/10.3389/frobt.2022.922835/pdf" target="_blank" rel="noopener">Hospital trial of fleet software, Tartu University Hospital (Frontiers, 2022)</a></li>
+        <li><a href="https://github.com/EFeru/hoverboard-firmware-hack-FOC" target="_blank" rel="noopener">hoverboard-firmware-hack-FOC (open firmware for hoverboard motor boards)</a></li>
         <li><a href="https://linorobot.github.io/linorobot2" target="_blank" rel="noopener">linorobot2 (alternative robot base)</a></li>
       </ol>
     </div>
